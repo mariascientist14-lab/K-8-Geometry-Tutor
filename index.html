@@ -1,899 +1,373 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>📐 Ultimate Geometry Tutor</title>
-
-<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/128/2784/2784487.png">
-
-<meta name="theme-color" content="#007BFF">
-
-<style>
-
-body{
-font-family:Arial,sans-serif;
-max-width:1200px;
-margin:auto;
-padding:20px;
-background:linear-gradient(135deg,#dff6ff,#f4f4f4);
-color:#222;
-transition:.3s;
-}
-
-.dark{
-background:#121212;
-color:white;
-}
-
-.hero{
-background:linear-gradient(135deg,#4facfe,#00f2fe);
-padding:40px;
-border-radius:25px;
-text-align:center;
-color:white;
-margin-bottom:20px;
-box-shadow:0 5px 15px rgba(0,0,0,.2);
-}
-
-.navbar{
-display:flex;
-flex-wrap:wrap;
-gap:10px;
-justify-content:center;
-margin-bottom:20px;
-}
-
-.section{
-background:white;
-padding:20px;
-margin:20px 0;
-border-radius:18px;
-box-shadow:0 3px 10px rgba(0,0,0,.1);
-}
-
-.dark .section{
-background:#1f1f1f;
-}
-
-.card-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:20px;
-}
-
-.shape-card{
-padding:20px;
-border-radius:20px;
-color:white;
-}
-
-.triangle-card{
-background:linear-gradient(135deg,#ffb347,#ffcc33);
-}
-
-.circle-card{
-background:linear-gradient(135deg,#36d1dc,#5b86e5);
-}
-
-.rectangle-card{
-background:linear-gradient(135deg,#11998e,#38ef7d);
-}
-
-.trapezoid-card{
-background:linear-gradient(135deg,#fc466b,#3f5efb);
-}
-
-button{
-width:100%;
-padding:12px;
-border:none;
-border-radius:10px;
-background:#007BFF;
-color:white;
-font-size:16px;
-cursor:pointer;
-margin-top:10px;
-transition:.2s;
-}
-
-button:hover{
-transform:scale(1.03);
-background:#0056b3;
-}
-
-input,select{
-width:100%;
-padding:12px;
-margin:8px 0;
-border-radius:10px;
-border:none;
-font-size:16px;
-box-sizing:border-box;
-}
-
-.output{
-margin-top:12px;
-padding:12px;
-background:rgba(255,255,255,.85);
-color:black;
-border-left:5px solid #007BFF;
-border-radius:8px;
-white-space:pre-wrap;
-}
-
-canvas{
-background:white;
-border-radius:20px;
-border:3px solid #ccc;
-width:100%;
-max-width:700px;
-display:block;
-margin:auto;
-}
-
-.level-box{
-background:linear-gradient(135deg,#ffe259,#ffa751);
-padding:20px;
-border-radius:20px;
-text-align:center;
-font-size:20px;
-font-weight:bold;
-}
-
-.badges{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:10px;
-margin-top:10px;
-}
-
-.badge{
-background:#007BFF;
-color:white;
-padding:8px 12px;
-border-radius:20px;
-font-size:13px;
-}
-
-.progress{
-background:#ccc;
-height:25px;
-border-radius:20px;
-overflow:hidden;
-margin-top:10px;
-}
-
-.progress-bar{
-height:100%;
-width:0%;
-background:limegreen;
-text-align:center;
-color:white;
-line-height:25px;
-font-weight:bold;
-}
-
-.pro{
-border:3px solid hotpink;
-background:linear-gradient(white,#ffe8f7);
-}
-
-.dark .pro{
-background:#2b1d2a;
-}
-
-.premium-area{
-display:none;
-}
-
-.unlocked{
-display:block;
-}
-
-.shop-item{
-background:#f4f4f4;
-padding:15px;
-border-radius:15px;
-margin:10px 0;
-}
-
-.dark .shop-item{
-background:#333;
-}
-
-.footer{
-text-align:center;
-margin-top:40px;
-font-size:14px;
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Geometry Tutor</title>
+  <link rel="icon" type="image/png" href="https://flaticon.com" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root { --bg:#f1f5f9; --card:#fff; --sub:#f8fafc; --bdr:#e2e8f0; --txt:#0f172a; --mut:#64748b; --pri:#4f46e5; --acc:#10b981; }
+    body.dark { --bg:#0b1120; --card:#1e293b; --sub:#0f172a; --bdr:#334155; --txt:#f8fafc; --mut:#94a3b8; --pri:#6366f1; }
+    body.rainbow { --bg:linear-gradient(135deg,#fce7f3,#e0e7ff,#dcfce7); --pri:#db2777; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Inter',sans-serif; }
+    body { background:var(--bg); color:var(--txt); padding-bottom:50px; transition:.25s; }
+    header { position:sticky; top:0; z-index:50; background:var(--card); border-bottom:1px solid var(--bdr); padding:12px 20px; }
+    .nav { max-width:1100px; margin:auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+    .hud { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .pill { background:var(--sub); border:1px solid var(--bdr); padding:6px 12px; border-radius:99px; font-size:.85rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+    .bar { width:75px; height:8px; background:var(--bdr); border-radius:99px; overflow:hidden; }
+    .fill { height:100%; width:0%; background:linear-gradient(90deg,var(--pri),var(--acc)); transition:.3s; }
+    main { max-width:1100px; margin:20px auto; padding:0 16px; }
+    .tabs { display:flex; gap:8px; margin-bottom:18px; overflow-x:auto; }
+    .tab { background:var(--card); border:1px solid var(--bdr); color:var(--mut); padding:10px 16px; border-radius:12px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--pri); color:#fff; border-color:var(--pri); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+    @media(max-width:820px){ .grid{ grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--bdr); border-radius:16px; padding:20px; box-shadow:0 4px 18px rgba(0,0,0,.04); margin-bottom:18px; }
+    .s-btns { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; }
+    .s-btn { background:var(--sub); border:1px solid var(--bdr); color:var(--txt); padding:9px; border-radius:10px; font-weight:700; cursor:pointer; }
+    .s-btn.active { border-color:var(--pri); color:var(--pri); background:rgba(99,102,241,.1); }
+    .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(115px,1fr)); gap:10px; margin-bottom:14px; }
+    label { display:block; font-size:.78rem; font-weight:700; color:var(--mut); margin-bottom:4px; }
+    input,select { width:100%; padding:10px; border-radius:10px; border:1px solid var(--bdr); background:var(--sub); color:var(--txt); font-weight:600; }
+    .btn { background:var(--pri); color:#fff; border:none; padding:11px 16px; border-radius:12px; font-weight:700; cursor:pointer; width:100%; }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .box { margin-top:14px; background:var(--sub); border:1px solid var(--bdr); border-left:4px solid var(--pri); border-radius:10px; padding:12px; }
+    canvas { width:100%; background:var(--sub); border:1px solid var(--bdr); border-radius:12px; display:block; }
+    .pro { background:linear-gradient(135deg,#312e81,#6d28d9); color:#fff; border-radius:16px; padding:22px; margin-bottom:18px; }
+    #toast { position:fixed; bottom:20px; right:20px; background:#0f172a; color:#fff; padding:12px 18px; border-radius:12px; font-weight:700; opacity:0; transition:.3s; pointer-events:none; z-index:99; }
+    #toast.show { opacity:1; }
+    footer { max-width:1100px; margin:24px auto 0; padding:18px 16px 0; border-top:1px solid var(--bdr); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; color:var(--mut); font-size:.88rem; }
+    .coffee { background:#ffdd00; color:#000; text-decoration:none; font-weight:800; padding:8px 14px; border-radius:10px; }
+  </style>
 </head>
-
 <body>
-
-<div class="hero">
-
-<h1>📐 Ultimate Geometry Tutor</h1>
-
-<p>
-Learn geometry, level up, unlock premium, and become a math master!
-</p>
-
-</div>
-
-<div class="navbar">
-
-<button onclick="toggleDark()">🌙 Toggle Dark Mode</button>
-
-</div>
-
-<div class="level-box">
-
-⭐ XP:
-<span id="xp">0</span>
-
-<br><br>
-
-🏆 Level:
-<span id="level">1</span>
-
-<br><br>
-
-🔥 Streak:
-<span id="streak">0</span>
-
-<div class="progress">
-
-<div class="progress-bar" id="xpBar">
-0%
-</div>
-
-</div>
-
-<div class="badges" id="badges"></div>
-
-</div>
-
-<div class="section">
-
-<h2>🏅 Daily Challenge</h2>
-
-<p>
-Solve 5 questions correctly today!
-</p>
-
-<p>
-<span id="dailyCount">0</span> / 5 completed
-</p>
-
-</div>
-
-<div class="section">
-
-<h2>📚 Geometry Formulas</h2>
-
-<p>🔺 Triangle Area = (base × height) ÷ 2</p>
-<p>⚪ Circle Area = π × r²</p>
-<p>🟦 Rectangle Area = length × width</p>
-<p>📏 Trapezoid Area = ((top + bottom) × height) ÷ 2</p>
-
-</div>
-
-<div class="card-grid">
-
-<div class="shape-card triangle-card">
-
-<h2>🔺 Triangle</h2>
-
-<input type="number" id="triHeight" placeholder="Height">
-<input type="number" id="triBase" placeholder="Base">
-<input type="number" id="triSide1" placeholder="Side 1">
-<input type="number" id="triSide2" placeholder="Side 2">
-
-<button onclick="triangle()">
-🧮 Calculate
-</button>
-
-<div class="output" id="triOutput">
-Enter numbers above!
-</div>
-
-</div>
-
-<div class="shape-card circle-card">
-
-<h2>⚪ Circle</h2>
-
-<input type="number" id="radius" placeholder="Radius">
-
-<button onclick="circle()">
-🧮 Calculate
-</button>
-
-<div class="output" id="circleOutput">
-Enter numbers above!
-</div>
-
-</div>
-
-<div class="shape-card rectangle-card">
-
-<h2>🟦 Rectangle</h2>
-
-<input type="number" id="rectLength" placeholder="Length">
-<input type="number" id="rectWidth" placeholder="Width">
-
-<button onclick="rectangle()">
-🧮 Calculate
-</button>
-
-<div class="output" id="rectOutput">
-Enter numbers above!
-</div>
-
-</div>
-
-<div class="shape-card trapezoid-card">
-
-<h2>📏 Trapezoid</h2>
-
-<input type="number" id="trapTop" placeholder="Top Base">
-<input type="number" id="trapBottom" placeholder="Bottom Base">
-<input type="number" id="trapHeight" placeholder="Height">
-
-<button onclick="trapezoid()">
-🧮 Calculate
-</button>
-
-<div class="output" id="trapOutput">
-Enter numbers above!
-</div>
-
-</div>
-
-</div>
-
-<div class="section">
-
-<h2>🎨 Live Shape Visualizer</h2>
-
-<canvas id="shapeCanvas" width="700" height="450"></canvas>
-
-</div>
-
-<div class="section">
-
-<h2>📝 Geometry Quiz</h2>
-
-<select id="difficulty">
-
-<option value="easy">Easy</option>
-<option value="medium">Medium</option>
-<option value="hard">Hard</option>
-
-</select>
-
-<p id="question"></p>
-
-<input type="number" id="answer" placeholder="Your Answer">
-
-<button onclick="checkAnswer()">
-✅ Submit Answer
-</button>
-
-<div class="output" id="quizOutput">
-Answer the question!
-</div>
-
-<p>
-🏆 Score:
-<span id="savedScore">0</span>
-</p>
-
-</div>
-
-<div class="section">
-
-<h2>🛒 XP Shop</h2>
-
-<div class="shop-item">
-
-<h3>🌈 Rainbow Theme</h3>
-
-<p>
-Cost: 100 XP
-</p>
-
-<button onclick="buyRainbow()">
-Buy Theme
-</button>
-
-</div>
-
-<div class="shop-item">
-
-<h3>🔥 Fire Badge</h3>
-
-<p>
-Cost: 50 XP
-</p>
-
-<button onclick="buyFireBadge()">
-Buy Badge
-</button>
-
-</div>
-
-</div>
-
-<div class="section pro">
-
-<h2>
-💎 Premium Membership
-</h2>
-
-<ul>
-<li>⭐ Pentagon formulas</li>
-<li>⭐ Hexagon formulas</li>
-<li>⭐ Octagon formulas</li>
-<li>⭐ Cube formulas</li>
-<li>⭐ Sphere formulas</li>
-<li>⭐ Cone formulas</li>
-<li>⭐ Bigger XP rewards</li>
-<li>⭐ More quizzes</li>
-</ul>
-
-<button onclick="unlockPremium()">
-💳 Unlock Premium
-</button>
-
-<div class="output" id="premiumMessage">
-Premium Locked 🔒
-</div>
-
-</div>
-
-<div id="premiumArea" class="section premium-area">
-
-<h2>💎 Premium Geometry Lab</h2>
-
-<p>⬟ Pentagon = side × 5</p>
-<p>⬢ Hexagon = side × 6</p>
-<p>🛑 Octagon = side × 8</p>
-<p>⚽ Sphere Volume = 4/3 × π × r³</p>
-<p>🍦 Cone Volume = (1/3)πr²h</p>
-<p>🧊 Cube Volume = side³</p>
-
-<hr>
-
-<h2>🎯 Premium Quiz</h2>
-
-<p id="premiumQuestion"></p>
-
-<input type="number" id="premiumAnswer" placeholder="Premium Answer">
-
-<button onclick="checkPremium()">
-💎 Submit Premium Answer
-</button>
-
-<div class="output" id="premiumOutput">
-Premium quiz waiting...
-</div>
-
-<p>
-💎 Premium Score:
-<span id="premiumScore">0</span>
-</p>
-
-</div>
-
-<div class="section">
-
-<h2>☕ Support the Developer</h2>
-
-<p>
-If this website helped you, consider supporting it!
-</p>
-
-<button onclick="window.open('https://buymeacoffee.com/maria8')">
-☕ Buy Me a Coffee
-</button>
-
-</div>
-
-<div class="footer">
-
-<p>
-📐 Ultimate Geometry Tutor
-</p>
-
-</div>
-
-<audio id="correctSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=success-1-6297.mp3"></audio>
-
+<header>
+  <div class="nav">
+    <strong style="font-size:1.15rem;">📐 Ultimate Geometry Tutor</strong>
+    <div class="hud">
+      <div class="pill">🏆 Lvl <span id="lvl">1</span></div>
+      <div class="pill">⭐ <span id="xp">0</span> XP <div class="bar"><div class="fill" id="xpFill"></div></div></div>
+      <div class="pill">🔥 <span id="streak">0</span></div>
+      <div class="pill" id="badgePill" style="display:none;background:#fef3c7;color:#b45309;">🔥 Fire Badge</div>
+      <button class="pill" style="cursor:pointer;" onclick="toggleDark()" id="darkBtn">🌙</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div><strong>🏅 Daily Challenge:</strong> Solve 5 questions today for <strong>+50 XP</strong>!</div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="bar" style="width:110px;"><div class="fill" id="dailyFill"></div></div>
+      <strong id="dailyText">0 / 5</strong>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('studio',this)">📐 Shape Studio</button>
+    <button class="tab" onclick="openTab('quiz',this)">📝 Visual Quiz</button>
+    <button class="tab" onclick="openTab('shop',this)">🛒 XP Shop</button>
+    <button class="tab" onclick="openTab('premium',this)">💎 3D Lab</button>
+  </div>
+  <div id="tab-studio" class="panel active">
+    <div class="grid">
+      <div class="card">
+        <h2>Interactive Calculator</h2>
+        <div class="s-btns">
+          <button class="s-btn active" onclick="setShape('triangle',this)">🔺 Triangle</button>
+          <button class="s-btn" onclick="setShape('circle',this)">⚪ Circle</button>
+          <button class="s-btn" onclick="setShape('rectangle',this)">🟦 Rectangle</button>
+          <button class="s-btn" onclick="setShape('trapezoid',this)">📏 Trapezoid</button>
+        </div>
+        <div id="formulaText" style="font-weight:700;color:var(--pri);margin-bottom:12px;"></div>
+        <div class="inputs" id="shapeInputs"></div>
+        <div class="box" id="tutorOut"></div>
+      </div>
+      <div class="card">
+        <h2>🎨 Live Blueprint Visualizer</h2>
+        <canvas id="canvas" width="500" height="340" style="margin-top:12px;"></canvas>
+      </div>
+    </div>
+  </div>
+  <div id="tab-quiz" class="panel">
+    <div class="card" style="max-width:650px;margin:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2>📝 Visual Geometry Quiz</h2>
+        <div>🏆 Score: <strong id="score">0</strong></div>
+      </div>
+      <select id="diff" onchange="newQ()" style="margin-bottom:12px;">
+        <option value="easy">Easy (+10 XP) — Rectangles</option>
+        <option value="medium">Medium (+20 XP) — Triangles</option>
+        <option value="hard">Hard (+35 XP) — Circles</option>
+      </select>
+      <canvas id="quizCanvas" width="500" height="220" style="margin-bottom:12px;"></canvas>
+      <h3 id="qText" style="margin-bottom:12px;"></h3>
+      <div style="display:flex;gap:10px;">
+        <input type="number" id="qAns" placeholder="Type your answer..." />
+        <button class="btn" style="width:auto;padding:0 22px;" onclick="checkQ()">Submit</button>
+      </div>
+      <div class="box" id="qFeedback" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div id="tab-shop" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3>🌈 Rainbow Studio Theme</h3>
+        <p style="color:var(--mut);margin:8px 0 14px;">Upgrade the site with vibrant pastel rainbow colors.</p>
+        <p style="font-weight:800;color:var(--pri);margin-bottom:10px;">Cost: 100 XP</p>
+        <button class="btn" id="rainbowBtn" onclick="buyRainbow()">Buy Theme</button>
+      </div>
+      <div class="card">
+        <h3>🔥 Math Master Fire Badge</h3>
+        <p style="color:var(--mut);margin:8px 0 14px;">Equip a permanent Fire Badge in your top player HUD.</p>
+        <p style="font-weight:800;color:var(--pri);margin-bottom:10px;">Cost: 50 XP</p>
+        <button class="btn" id="badgeBtn" onclick="buyBadge()">Buy Badge</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-premium" class="panel">
+    <div class="pro">
+      <h2 style="margin-bottom:6px;">💎 Premium 3D & Polygon Lab</h2>
+      <p style="opacity:.9;margin-bottom:14px;">Unlock 3D solid and polygon formulas plus +25 XP challenges!</p>
+      <button class="btn" id="premBtn" onclick="unlockPrem()" style="background:#fff;color:#312e81;max-width:240px;">💳 Unlock Premium Free</button>
+    </div>
+    <div id="premArea" style="display:none;">
+      <div class="grid-2">
+        <div class="card"><strong>⬟ Pentagon:</strong> side × 5</div>
+        <div class="card"><strong>⬢ Hexagon:</strong> side × 6</div>
+        <div class="card"><strong>🛑 Octagon:</strong> side × 8</div>
+        <div class="card"><strong>⚽ Sphere Vol:</strong> (4/3) × π × r³</div>
+        <div class="card"><strong>🍦 Cone Vol:</strong> (1/3) × π × r² × h</div>
+        <div class="card"><strong>🧊 Cube Vol:</strong> side³</div>
+      </div>
+      <div class="card" style="max-width:650px;margin:auto;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+          <h3>🎯 Premium 3D Challenge (+25 XP)</h3>
+          <div>💎 Score: <strong id="premScore">0</strong></div>
+        </div>
+        <p id="premQ" style="font-size:1.1rem;font-weight:700;margin-bottom:12px;"></p>
+        <div style="display:flex;gap:10px;">
+          <input type="number" id="premAns" placeholder="Type your answer..." />
+          <button class="btn" style="width:auto;padding:0 22px;" onclick="checkPrem()">Submit</button>
+        </div>
+        <div class="box" id="premOut" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+<footer>
+  <div>📐 <strong>Ultimate Geometry Tutor</strong> • Interactive Math Studio</div>
+  <a class="coffee" href="https://buymeacoffee.com/maria8" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+</footer>
+
+<audio id="ding" src="https://pixabay.com"></audio>
 <script>
+const S = JSON.parse(localStorage.getItem("geomV3") || '{"xp":0,"streak":0,"score":0,"daily":0,"pScore":0}');
+const save = () => { localStorage.setItem("geomV3", JSON.stringify(S)); syncUI(); };
+const toast = m => { const t = document.getElementById("toast"); t.innerText = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); };
 
-function toggleDark(){
-document.body.classList.toggle("dark");
+function syncUI() {
+  document.getElementById("lvl").innerText = Math.floor(S.xp / 100) + 1;
+  document.getElementById("xp").innerText = S.xp;
+  document.getElementById("xpFill").style.width = (S.xp % 100) + "%";
+  document.getElementById("streak").innerText = S.streak;
+  document.getElementById("score").innerText = S.score;
+  document.getElementById("premScore").innerText = S.pScore;
+  document.getElementById("dailyText").innerText = Math.min(S.daily, 5) + " / 5";
+  document.getElementById("dailyFill").style.width = Math.min((S.daily / 5) * 100, 100) + "%";
+  document.body.classList.toggle("dark", !!S.dark);
+  document.getElementById("darkBtn").innerText = S.dark ? "☀️" : "🌙";
+  document.body.classList.toggle("rainbow", !!S.rainbowOn);
+  if (S.hasBadge) { document.getElementById("badgePill").style.display = "flex"; const b = document.getElementById("badgeBtn"); b.innerText = "Equipped ✓"; b.disabled = true; }
+  if (S.hasRainbow) document.getElementById("rainbowBtn").innerText = S.rainbowOn ? "Active ✓" : "Turn On";
+  if (S.prem) { document.getElementById("premArea").style.display = "block"; const p = document.getElementById("premBtn"); p.innerText = "💎 Unlocked!"; p.disabled = true; }
 }
 
-let xp=0;
-let level=1;
-let streak=0;
-let score=0;
-let daily=0;
-let premiumScore=0;
-
-function updateLevel(){
-
-document.getElementById("xp").innerText=xp;
-document.getElementById("level").innerText=level;
-document.getElementById("streak").innerText=streak;
-document.getElementById("savedScore").innerText=score;
-document.getElementById("dailyCount").innerText=daily;
-
-let percent=(xp/(level*100))*100;
-
-if(percent>100){
-percent=100;
+function addXP(n) {
+  const oldL = Math.floor(S.xp / 100) + 1;
+  S.xp += n;
+  const newL = Math.floor(S.xp / 100) + 1;
+  if (newL > oldL) toast("🎉 LEVEL UP! You reached Level " + newL + "!");
+  save();
 }
 
-document.getElementById("xpBar").style.width=percent+"%";
-document.getElementById("xpBar").innerText=Math.floor(percent)+"%";
+function toggleDark() { S.dark = !S.dark; save(); drawShape(); newQ(); }
+function openTab(name, btn) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active"); document.getElementById("tab-" + name).classList.add("active");
+}
+function buyRainbow() {
+  if (S.hasRainbow) { S.rainbowOn = !S.rainbowOn; save(); return; }
+  if (S.xp >= 100) { S.xp -= 100; S.hasRainbow = true; S.rainbowOn = true; toast("🌈 Rainbow Theme Unlocked!"); save(); }
+  else toast("❌ Need 100 XP!");
+}
+function buyBadge() {
+  if (S.xp >= 50) { S.xp -= 50; S.hasBadge = true; toast("🔥 Fire Badge Unlocked!"); save(); }
+  else toast("❌ Need 50 XP!");
+}
+function unlockPrem() { S.prem = true; toast("💎 Premium Lab Unlocked!"); save(); }
+let curShape = "triangle";
+const shapes = {
+  triangle: { f: "Area = (base × height) ÷ 2 | Perimeter = base + side₁ + side₂", fields: [["b","Base",10],["h","Height",6],["s1","Side 1",8],["s2","Side 2",8]] },
+  circle: { f: "Area = π × r² | Circumference = 2 × π × r", fields: [["r","Radius",5]] },
+  rectangle: { f: "Area = length × width | Perimeter = 2 × (length + width)", fields: [["l","Length",12],["w","Width",7]] },
+  trapezoid: { f: "Area = ((top + bottom) × height) ÷ 2", fields: [["t","Top Base",6],["b","Bottom Base",12],["h","Height",5]] }
+};
 
+function setShape(s, btn) {
+  curShape = s;
+  document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("formulaText").innerText = shapes[s].f;
+  document.getElementById("shapeInputs").innerHTML = shapes[s].fields.map(item =>
+    '<div><label>' + item[1] + '</label><input type="number" id="in_' + item[0] + '" value="' + item[2] + '" oninput="drawShape()"></div>'
+  ).join("");
+  drawShape();
 }
 
-function addXP(amount){
+function drawShape() {
+  const c = document.getElementById("canvas"), ctx = c.getContext("2d"), out = document.getElementById("tutorOut");
+  ctx.clearRect(0, 0, 500, 340);
+  ctx.fillStyle = S.dark ? "#0f172a" : "#f8fafc"; ctx.fillRect(0, 0, 500, 340);
+  ctx.strokeStyle = S.dark ? "#1e293b" : "#e2e8f0";
+  for (let i = 0; i < 500; i += 25) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,340); ctx.stroke(); }
+  for (let i = 0; i < 340; i += 25) { ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(500,i); ctx.stroke(); }
+  const lbl = (txt, x, y) => { ctx.font = "bold 14px Inter"; ctx.fillStyle = S.dark ? "#f8fafc" : "#0f172a"; ctx.textAlign = "center"; ctx.fillText(txt, x, y); };
 
-xp+=amount;
+  if (curShape === "triangle") {
+    const b = +document.getElementById("in_b").value, h = +document.getElementById("in_h").value, s1 = +document.getElementById("in_s1").value, s2 = +document.getElementById("in_s2").value;
+    if (b <= 0 || h <= 0 || s1 <= 0 || s2 <= 0) { out.innerHTML = "Enter numbers above 0!"; return; }
+    if (b + s1 <= s2 || b + s2 <= s1 || s1 + s2 <= b) { out.innerHTML = "⚠️ <strong>Impossible Triangle!</strong> Two sides must add up to more than the third side."; return; }
+    const area = (b * h) / 2, perim = b + s1 + s2;
+    out.innerHTML = "<strong>Area:</strong> " + area.toFixed(2) + " &nbsp;|&nbsp; <strong>Perimeter:</strong> " + perim.toFixed(2) + "<br><small>Step 1: (" + b + " × " + h + ") ÷ 2 = " + area.toFixed(2) + " • Step 2: " + b + " + " + s1 + " + " + s2 + " = " + perim.toFixed(2) + "</small>";
+    const sc = Math.min(300 / b, 190 / h), w = b * sc, ht = h * sc;
+    ctx.beginPath(); ctx.moveTo(250, 170 - ht/2); ctx.lineTo(250 - w/2, 170 + ht/2); ctx.lineTo(250 + w/2, 170 + ht/2); ctx.closePath();
+    ctx.fillStyle = "rgba(245,158,11,0.25)"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#f59e0b"; ctx.stroke();
+    lbl("Base = " + b, 250, 170 + ht/2 + 22); lbl("h = " + h, 250, 170);
+  }
+  if (curShape === "circle") {
+    const r = +document.getElementById("in_r").value;
+    if (r <= 0) { out.innerHTML = "Enter a radius above 0!"; return; }
+    const area = Math.PI * r * r, circ = 2 * Math.PI * r;
+    out.innerHTML = "<strong>Area:</strong> " + area.toFixed(2) + " &nbsp;|&nbsp; <strong>Circumference:</strong> " + circ.toFixed(2) + "<br><small>Step 1: π × " + r + "² = " + area.toFixed(2) + " • Step 2: 2 × π × " + r + " = " + circ.toFixed(2) + "</small>";
+    ctx.beginPath(); ctx.arc(250, 170, 105, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(14,165,233,0.25)"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#0ea5e9"; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(250, 170); ctx.lineTo(355, 170); ctx.strokeStyle = "#ef4444"; ctx.stroke();
+    lbl("r = " + r, 302, 160);
+  }
+  if (curShape === "rectangle") {
+    const l = +document.getElementById("in_l").value, w = +document.getElementById("in_w").value;
+    if (l <= 0 || w <= 0) { out.innerHTML = "Enter numbers above 0!"; return; }
+    const area = l * w, perim = 2 * (l + w);
+    out.innerHTML = "<strong>Area:</strong> " + area.toFixed(2) + " &nbsp;|&nbsp; <strong>Perimeter:</strong> " + perim.toFixed(2) + "<br><small>Step 1: " + l + " × " + w + " = " + area.toFixed(2) + " • Step 2: 2 × (" + l + " + " + w + ") = " + perim.toFixed(2) + "</small>";
+    const sc = Math.min(310 / l, 190 / w), rw = l * sc, rh = w * sc;
+    ctx.fillStyle = "rgba(16,185,129,0.25)"; ctx.fillRect(250 - rw/2, 170 - rh/2, rw, rh);
+    ctx.lineWidth = 3; ctx.strokeStyle = "#10b981"; ctx.strokeRect(250 - rw/2, 170 - rh/2, rw, rh);
+    lbl("Length = " + l, 250, 170 + rh/2 + 22); lbl("W = " + w, 250 + rw/2 + 32, 175);
+  }
+  if (curShape === "trapezoid") {
+    const t = +document.getElementById("in_t").value, b = +document.getElementById("in_b").value, h = +document.getElementById("in_h").value;
+    if (t <= 0 || b <= 0 || h <= 0) { out.innerHTML = "Enter numbers above 0!"; return; }
+    const area = ((t + b) * h) / 2;
+    out.innerHTML = "<strong>Area:</strong> " + area.toFixed(2) + "<br><small>Step 1: (" + t + " + " + b + ") ÷ 2 = " + ((t+b)/2) + " • Step 2: " + ((t+b)/2) + " × " + h + " = " + area.toFixed(2) + "</small>";
+    const sc = Math.min(290 / Math.max(t, b), 170 / h), tw = t * sc, bw = b * sc, ht = h * sc;
+    ctx.beginPath(); ctx.moveTo(250 - tw/2, 170 - ht/2); ctx.lineTo(250 + tw/2, 170 - ht/2); ctx.lineTo(250 + bw/2, 170 + ht/2); ctx.lineTo(250 - bw/2, 170 + ht/2); ctx.closePath();
+    ctx.fillStyle = "rgba(236,72,153,0.25)"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#ec4899"; ctx.stroke();
+    lbl("Top = " + t, 250, 170 - ht/2 - 10); lbl("Bottom = " + b, 250, 170 + ht/2 + 22); lbl("h = " + h, 250, 175);
+  }
+}
+let curQ = {};
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 
-if(xp>=level*100){
+function newQ() {
+  const d = document.getElementById("diff").value, c = document.getElementById("quizCanvas"), ctx = c.getContext("2d");
+  document.getElementById("qFeedback").style.display = "none"; document.getElementById("qAns").value = "";
+  ctx.clearRect(0, 0, 500, 220); ctx.font = "bold 15px Inter"; ctx.textAlign = "center";
 
-level++;
-
-alert("🎉 LEVEL UP!");
-
+  if (d === "easy") {
+    const l = rnd(3, 12), w = rnd(2, 9);
+    curQ = { q: "Find the area of this rectangle (" + l + " × " + w + "):", a: l * w, xp: 10, ex: l + " × " + w + " = " + (l*w) };
+    ctx.fillStyle = "rgba(16,185,129,0.25)"; ctx.fillRect(160, 45, 180, 110);
+    ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3; ctx.strokeRect(160, 45, 180, 110);
+    ctx.fillStyle = S.dark ? "#fff" : "#000"; ctx.fillText("Length = " + l, 250, 180); ctx.fillText("Width = " + w, 395, 105);
+  } else if (d === "medium") {
+    const b = rnd(4, 14), h = rnd(4, 12);
+    curQ = { q: "Find the area of this triangle (base " + b + ", height " + h + "):", a: (b * h) / 2, xp: 20, ex: "(" + b + " × " + h + ") ÷ 2 = " + ((b*h)/2) };
+    ctx.beginPath(); ctx.moveTo(250, 35); ctx.lineTo(150, 170); ctx.lineTo(350, 170); ctx.closePath();
+    ctx.fillStyle = "rgba(245,158,11,0.25)"; ctx.fill(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = S.dark ? "#fff" : "#000"; ctx.fillText("Base = " + b, 250, 195); ctx.fillText("Height = " + h, 250, 120);
+  } else {
+    const r = rnd(2, 8), area = Math.PI * r * r;
+    curQ = { q: "Find the area of this circle with radius " + r + " (rounded or 2 decimals):", a: area, xp: 35, ex: "π × " + r + "² ≈ " + area.toFixed(2) };
+    ctx.beginPath(); ctx.arc(250, 110, 75, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(14,165,233,0.25)"; ctx.fill(); ctx.strokeStyle = "#0ea5e9"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(250, 110); ctx.lineTo(325, 110); ctx.stroke();
+    ctx.fillStyle = S.dark ? "#fff" : "#000"; ctx.fillText("r = " + r, 288, 100);
+  }
+  document.getElementById("qText").innerText = curQ.q;
 }
 
-updateLevel();
-
+function checkQ() {
+  const val = parseFloat(document.getElementById("qAns").value), fb = document.getElementById("qFeedback");
+  if (isNaN(val)) return;
+  fb.style.display = "block";
+  if (Math.abs(val - curQ.a) <= 0.55) {
+    document.getElementById("ding").play().catch(() => {});
+    S.score++; S.streak++; S.daily++;
+    let bonus = "";
+    if (S.daily === 5) { addXP(50); bonus = " 🏅 Daily Challenge Complete (+50 XP)!"; }
+    addXP(curQ.xp);
+    fb.innerHTML = "🎉 <strong>Correct!</strong> +" + curQ.xp + " XP" + bonus + " (" + curQ.ex + ")";
+    setTimeout(newQ, 1500);
+  } else {
+    S.streak = 0; save();
+    const ansText = Number.isInteger(curQ.a) ? curQ.a : curQ.a.toFixed(2);
+    fb.innerHTML = "❌ <strong>Not quite!</strong> Answer: <strong>" + ansText + "</strong> (" + curQ.ex + ")";
+  }
 }
 
-function buyRainbow(){
-
-if(xp>=100){
-
-xp-=100;
-
-document.body.style.background=
-"linear-gradient(135deg,purple,cyan,pink)";
-
-alert("🌈 Theme Unlocked!");
-
-updateLevel();
-
-}else{
-
-alert("❌ Not enough XP!");
-
+let curP = {};
+function newPQ() {
+  const list = [
+    () => { const s = rnd(3, 12); return { q: "Pentagon perimeter with side " + s + "?", a: s * 5, ex: s + " × 5 = " + (s*5) }; },
+    () => { const s = rnd(3, 12); return { q: "Hexagon perimeter with side " + s + "?", a: s * 6, ex: s + " × 6 = " + (s*6) }; },
+    () => { const s = rnd(2, 8); return { q: "Cube volume with side " + s + "?", a: s * s * s, ex: s + "³ = " + (s*s*s) }; },
+    () => { const r = rnd(2, 6), h = rnd(3, 9), v = (1/3)*Math.PI*r*r*h; return { q: "Cone volume (radius " + r + ", height " + h + ")?", a: v, ex: "(1/3)π(" + r + "²)(" + h + ") ≈ " + v.toFixed(2) }; }
+  ];
+  curP = list[Math.floor(Math.random() * list.length)]();
+  document.getElementById("premQ").innerText = curP.q;
+  document.getElementById("premAns").value = "";
+  document.getElementById("premOut").style.display = "none";
 }
 
+function checkPrem() {
+  const val = parseFloat(document.getElementById("premAns").value), out = document.getElementById("premOut");
+  if (isNaN(val)) return;
+  out.style.display = "block";
+  if (Math.abs(val - curP.a) <= 0.55) {
+    document.getElementById("ding").play().catch(() => {});
+    S.pScore++; addXP(25);
+    out.innerHTML = "💎 <strong>Correct!</strong> +25 XP (" + curP.ex + ")";
+    setTimeout(newPQ, 1500);
+  } else {
+    const ansText = Number.isInteger(curP.a) ? curP.a : curP.a.toFixed(2);
+    out.innerHTML = "❌ <strong>Wrong!</strong> Answer: <strong>" + ansText + "</strong> (" + curP.ex + ")";
+  }
 }
 
-function buyFireBadge(){
-
-if(xp>=50){
-
-xp-=50;
-
-document.getElementById("badges").innerHTML +=
-'<div class="badge">🔥 Fire Badge</div>';
-
-alert("🔥 Badge Unlocked!");
-
-updateLevel();
-
-}else{
-
-alert("❌ Not enough XP!");
-
-}
-
-}
-
-function unlockPremium(){
-
-document.getElementById("premiumArea").classList.add("unlocked");
-
-document.getElementById("premiumMessage").innerText=
-"💎 Premium Unlocked!";
-
-}
-
-const canvas=document.getElementById("shapeCanvas");
-const ctx=canvas.getContext("2d");
-
-function clearCanvas(){
-ctx.clearRect(0,0,700,450);
-}
-
-function triangle(){
-
-let h=parseFloat(document.getElementById("triHeight").value);
-let b=parseFloat(document.getElementById("triBase").value);
-let s1=parseFloat(document.getElementById("triSide1").value);
-let s2=parseFloat(document.getElementById("triSide2").value);
-
-if(isNaN(h)||isNaN(b)||isNaN(s1)||isNaN(s2)){
-return;
-}
-
-let area=(b*h)/2;
-let perimeter=b+s1+s2;
-
-document.getElementById("triOutput").innerText=
-`Triangle Area = ${area}
-
-Triangle Perimeter = ${perimeter}`;
-
-clearCanvas();
-
-ctx.beginPath();
-
-ctx.moveTo(350,100);
-ctx.lineTo(250,350);
-ctx.lineTo(450,350);
-
-ctx.closePath();
-
-ctx.fillStyle="orange";
-ctx.fill();
-
-}
-
-function circle(){
-
-let r=parseFloat(document.getElementById("radius").value);
-
-if(isNaN(r)){
-return;
-}
-
-let area=Math.PI*r*r;
-let c=2*Math.PI*r;
-
-document.getElementById("circleOutput").innerText=
-`Circle Area = ${area.toFixed(2)}
-
-Circle Circumference = ${c.toFixed(2)}`;
-
-clearCanvas();
-
-ctx.beginPath();
-
-ctx.arc(350,225,r*15,0,Math.PI*2);
-
-ctx.fillStyle="skyblue";
-ctx.fill();
-
-}
-
-function rectangle(){
-
-let l=parseFloat(document.getElementById("rectLength").value);
-let w=parseFloat(document.getElementById("rectWidth").value);
-
-if(isNaN(l)||isNaN(w)){
-return;
-}
-
-let area=l*w;
-let perimeter=2*(l+w);
-
-document.getElementById("rectOutput").innerText=
-`Rectangle Area = ${area}
-
-Rectangle Perimeter = ${perimeter}`;
-
-clearCanvas();
-
-ctx.fillStyle="limegreen";
-ctx.fillRect(200,150,l*20,w*20);
-
-}
-
-function trapezoid(){
-
-let t=parseFloat(document.getElementById("trapTop").value);
-let b=parseFloat(document.getElementById("trapBottom").value);
-let h=parseFloat(document.getElementById("trapHeight").value);
-
-if(isNaN(t)||isNaN(b)||isNaN(h)){
-return;
-}
-
-let area=((t+b)*h)/2;
-
-document.getElementById("trapOutput").innerText=
-`Trapezoid Area = ${area}`;
-
-clearCanvas();
-
-ctx.beginPath();
-
-ctx.moveTo(250,100);
-ctx.lineTo(250+(t*15),100);
-ctx.lineTo(400+(b*8),100+(h*20));
-ctx.lineTo(150,100+(h*20));
-
-ctx.closePath();
-
-ctx.fillStyle="hotpink";
-ctx.fill();
-
-}
-
-let current;
-
-function newQuestion(){
-
-let questions=[
-
-{
-q:"Triangle area with base 10 and height 5?",
-a:25
-},
-
-{
-q:"Circle area rounded with radius 3?",
-a:28
-},
-
-{
-q:"Rectangle area 8 × 4?",
-a:32
-},
-
-{
-q:"Trapezoid area with top 4 bottom 6 height 5?",
-a:25
-},
-
-{
-q:"Rectangle perimeter 5 and 5?",
-a:20
-}
-
-];
-
-current=questions[Math.floor(Math.random()*questions.length)];
-
-document.getElementById("question").innerText=current.q;
-
-}
-
-newQuestion();
-
-function checkAnswer(){
-
-let user=parseFloat(document.getElementById("answer").value);
-
-if(user===current.a){
-
-document.getElementById("correctSound").play();
-
-score++;
-streak++;
-daily++;
-
-addXP(10);
-
-document.getElementById("quizOutput").innerText=
-"🎉 Correct!";
-
-}else{
-
-streak=0;
-
-document.getElementById("quizOutput").innerText=
-"❌ Wrong!";
-
-}
-
-updateLevel();
-
-document.getElementById("answer").value="";
-
-newQuestion();
-
-}
-
-let premiumQuestions=[
-
-{
-q:"Pentagon perimeter with side 5?",
-a:25
-},
-
-{
-q:"Hexagon perimeter with side 4?",
-a:24
-},
-
-{
-q:"Octagon perimeter with side 3?",
-a:24
-},
-
-{
-q:"Cube volume with side 3?",
-a:27
-},
-
-{
-q:"Sphere volume rounded with radius 2?",
-a:34
-},
-
-{
-q:"Cone volume rounded with radius 3 and height 3?",
-a:28
-}
-
-];
-
-let currentPremium;
-
-function newPremiumQuestion(){
-
-currentPremium=
-premiumQuestions[Math.floor(Math.random()*premiumQuestions.length)];
-
-document.getElementById("premiumQuestion").innerText=
-currentPremium.q;
-
-}
-
-newPremiumQuestion();
-
-function checkPremium(){
-
-let user=parseFloat(document.getElementById("premiumAnswer").value);
-
-if(user===currentPremium.a){
-
-premiumScore++;
-
-addXP(25);
-
-document.getElementById("premiumOutput").innerText=
-"🎉 Correct Premium Answer!";
-
-}else{
-
-document.getElementById("premiumOutput").innerText=
-"❌ Wrong!";
-
-}
-
-document.getElementById("premiumScore").innerText=
-premiumScore;
-
-document.getElementById("premiumAnswer").value="";
-
-newPremiumQuestion();
-
-}
-
-updateLevel();
-
+syncUI();
+setShape("triangle", document.querySelector(".s-btn"));
+newQ();
+newPQ();
 </script>
-
 </body>
 </html>
