@@ -3,254 +3,354 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MathVerse K-8 | Complete Interactive Math Studio</title>
+  <title>MathVerse K-8 — Interactive Math Learning Platform</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
   <style>
-    :root { --bg:#f1f5f9; --card:#ffffff; --sub:#f8fafc; --bdr:#e2e8f0; --txt:#0f172a; --mut:#64748b; --pri:#4f46e5; --acc:#10b981; --warn:#f59e0b; }
-    body.dark { --bg:#090d16; --card:#131b2e; --sub:#0d1322; --bdr:#243049; --txt:#f8fafc; --mut:#94a3b8; --pri:#6366f1; }
-    body.rainbow { --bg:linear-gradient(135deg,#fdf2f8,#eff6ff,#f0fdf4); --pri:#db2777; }
-    body.cyber { --bg:#050811; --card:#0d1426; --sub:#070b16; --bdr:#06b6d4; --txt:#ecfeff; --mut:#67e8f9; --pri:#06b6d4; }
+    :root {
+      --bg:#f8fafc; --side:#ffffff; --card:#ffffff; --sub:#f1f5f9; --bdr:#e2e8f0;
+      --txt:#0f172a; --mut:#64748b; --pri:#4f46e5; --pri-soft:#eef2ff; --acc:#10b981; --warn:#f59e0b;
+    }
+    body.dark {
+      --bg:#090d16; --side:#0f1626; --card:#131c31; --sub:#0b1120; --bdr:#1e293b;
+      --txt:#f8fafc; --mut:#94a3b8; --pri:#6366f1; --pri-soft:rgba(99,102,241,0.15);
+    }
+    body.rainbow { --pri:#db2777; --pri-soft:rgba(219,39,119,0.12); --bg:#fdf2f8; }
+    body.cyber { --bg:#050811; --side:#090f1d; --card:#0d1528; --sub:#060a14; --bdr:#0891b2; --txt:#ecfeff; --mut:#67e8f9; --pri:#06b6d4; --pri-soft:rgba(6,182,212,0.15); }
     * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-    body { background:var(--bg); color:var(--txt); padding-bottom:60px; transition:.25s; }
-    header { position:sticky; top:0; z-index:50; background:var(--card); border-bottom:1px solid var(--bdr); padding:12px 20px; box-shadow:0 2px 12px rgba(0,0,0,.05); }
-    .nav { max-width:1180px; margin:auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.2rem; }
-    .logo-box { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--pri),#06b6d4); color:#fff; display:grid; place-items:center; font-size:1.1rem; }
+    body { background:var(--bg); color:var(--txt); display:flex; min-height:100vh; transition:.25s; }
+
+    /* Left Sidebar Navigation */
+    aside {
+      width:250px; background:var(--side); border-right:1px solid var(--bdr);
+      padding:20px 14px; display:flex; flex-direction:column; justify-content:space-between;
+      position:sticky; top:0; height:100vh; flex-shrink:0;
+    }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.18rem; padding:0 8px 18px; border-bottom:1px solid var(--bdr); }
+    .logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--pri),#06b6d4); color:#fff; display:grid; place-items:center; }
+    .nav-list { display:flex; flex-direction:column; gap:6px; margin-top:16px; }
+    .nav-item {
+      display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:11px;
+      background:transparent; border:none; color:var(--mut); font-weight:700; font-size:.92rem;
+      cursor:pointer; text-align:left; transition:.18s; width:100%;
+    }
+    .nav-item:hover { background:var(--sub); color:var(--txt); }
+    .nav-item.active { background:var(--pri-soft); color:var(--pri); }
+    .side-footer { border-top:1px solid var(--bdr); padding-top:14px; font-size:.8rem; color:var(--mut); display:flex; flex-direction:column; gap:10px; }
+
+    /* Main Workspace */
+    .shell { flex:1; display:flex; flex-direction:column; min-width:0; }
+    header {
+      background:var(--side); border-bottom:1px solid var(--bdr); padding:12px 24px;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+      position:sticky; top:0; z-index:40;
+    }
+    .grade-select { display:flex; align-items:center; gap:8px; }
+    .grade-select select { padding:7px 12px; border-radius:9px; border:1px solid var(--bdr); background:var(--sub); color:var(--txt); font-weight:700; font-size:.86rem; }
     .hud { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .pill { background:var(--sub); border:1px solid var(--bdr); padding:6px 12px; border-radius:99px; font-size:.84rem; font-weight:700; display:flex; align-items:center; gap:6px; }
-    .bar { width:75px; height:8px; background:var(--bdr); border-radius:99px; overflow:hidden; }
+    .pill { background:var(--sub); border:1px solid var(--bdr); padding:6px 12px; border-radius:99px; font-size:.83rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+    .bar { width:70px; height:7px; background:var(--bdr); border-radius:99px; overflow:hidden; }
     .fill { height:100%; width:0%; background:linear-gradient(90deg,var(--pri),var(--acc)); transition:.3s; }
-    main { max-width:1180px; margin:22px auto; padding:0 18px; }
-    .tabs { display:flex; gap:8px; margin-bottom:20px; overflow-x:auto; padding-bottom:4px; }
-    .tab { background:var(--card); border:1px solid var(--bdr); color:var(--mut); padding:10px 16px; border-radius:12px; font-weight:700; cursor:pointer; white-space:nowrap; transition:.2s; }
-    .tab:hover { border-color:var(--pri); color:var(--txt); }
-    .tab.active { background:var(--pri); color:#fff; border-color:var(--pri); box-shadow:0 4px 12px rgba(79,70,229,.25); }
+
+    main { max-width:1120px; width:100%; margin:24px auto; padding:0 22px 50px; }
     .panel { display:none; }
     .panel.active { display:block; animation:fade .2s ease; }
-    @keyframes fade { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
-    .grid { display:grid; grid-template-columns:1.1fr .9fr; gap:20px; align-items:start; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
-    @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
-    .card { background:var(--card); border:1px solid var(--bdr); border-radius:16px; padding:22px; box-shadow:0 6px 20px rgba(0,0,0,.04); margin-bottom:20px; }
-    .subtext { color:var(--mut); font-size:.9rem; margin:4px 0 16px; }
+    @keyframes fade { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+
+    /* Dashboard & Cards */
+    .hero-banner {
+      background:linear-gradient(135deg,#312e81,var(--pri)); color:#fff;
+      border-radius:18px; padding:26px 28px; margin-bottom:22px;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;
+    }
+    .grid-2 { display:grid; grid-template-columns:1.1fr .9fr; gap:20px; align-items:start; }
+    .grid-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:22px; }
+    .card { background:var(--card); border:1px solid var(--bdr); border-radius:16px; padding:22px; box-shadow:0 4px 16px rgba(0,0,0,.03); margin-bottom:18px; }
+    .subtext { color:var(--mut); font-size:.88rem; margin:4px 0 14px; }
     .s-btns { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
-    @media(max-width:520px){ .s-btns{ grid-template-columns:repeat(2,1fr); } }
-    .s-btn { background:var(--sub); border:1px solid var(--bdr); color:var(--txt); padding:9px 6px; border-radius:10px; font-weight:700; font-size:.84rem; cursor:pointer; }
-    .s-btn.active { border-color:var(--pri); color:var(--pri); background:rgba(99,102,241,.12); }
-    .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(115px,1fr)); gap:10px; margin-bottom:14px; }
-    label { display:block; font-size:.78rem; font-weight:700; color:var(--mut); margin-bottom:4px; }
-    input,select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--bdr); background:var(--sub); color:var(--txt); font-weight:600; font-size:.95rem; }
-    .btn { background:var(--pri); color:#fff; border:none; padding:11px 18px; border-radius:12px; font-weight:700; cursor:pointer; width:100%; font-size:.95rem; }
+    .s-btn { background:var(--sub); border:1px solid var(--bdr); color:var(--txt); padding:9px 6px; border-radius:10px; font-weight:700; font-size:.82rem; cursor:pointer; }
+    .s-btn.active { border-color:var(--pri); color:var(--pri); background:var(--pri-soft); }
+    .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; margin-bottom:14px; }
+    label { display:block; font-size:.76rem; font-weight:700; color:var(--mut); margin-bottom:4px; }
+    input[type="number"], select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--bdr); background:var(--sub); color:var(--txt); font-weight:600; font-size:.94rem; }
+    .btn { background:var(--pri); color:#fff; border:none; padding:11px 18px; border-radius:11px; font-weight:700; cursor:pointer; font-size:.92rem; transition:.15s; }
+    .btn:hover { opacity:.92; }
     .btn:disabled { opacity:.5; cursor:not-allowed; }
-    .box { margin-top:14px; background:var(--sub); border:1px solid var(--bdr); border-left:4px solid var(--pri); border-radius:10px; padding:14px; line-height:1.55; }
+    .box { margin-top:14px; background:var(--sub); border:1px solid var(--bdr); border-left:4px solid var(--pri); border-radius:10px; padding:14px; line-height:1.55; font-size:.92rem; }
     canvas { width:100%; background:var(--sub); border:1px solid var(--bdr); border-radius:12px; display:block; }
-    #toast { position:fixed; bottom:20px; right:20px; background:#0f172a; color:#fff; padding:12px 18px; border-radius:12px; font-weight:700; opacity:0; transition:.3s; pointer-events:none; z-index:99; box-shadow:0 8px 20px rgba(0,0,0,.25); }
+
+    /* Mobile Responsive */
+    @media(max-width:860px){
+      body { flex-direction:column; }
+      aside { width:100%; height:auto; position:static; flex-direction:row; flex-wrap:wrap; padding:12px; }
+      .nav-list { flex-direction:row; overflow-x:auto; margin-top:0; width:100%; padding-top:10px; }
+      .nav-item { width:auto; white-space:nowrap; }
+      .side-footer { display:none; }
+      .grid-2 { grid-template-columns:1fr; }
+    }
+    #toast { position:fixed; bottom:20px; right:20px; background:#0f172a; color:#fff; padding:12px 18px; border-radius:12px; font-weight:700; opacity:0; transition:.3s; pointer-events:none; z-index:99; }
     #toast.show { opacity:1; }
-    footer { max-width:1180px; margin:24px auto 0; padding:18px; border-top:1px solid var(--bdr); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; color:var(--mut); font-size:.88rem; }
-    .gh-btn { background:var(--txt); color:var(--card); text-decoration:none; font-weight:700; padding:8px 14px; border-radius:10px; }
   </style>
 </head>
 <body>
-<header>
-  <div class="nav">
-    <div class="brand"><div class="logo-box">🚀</div><span>MathVerse K-8</span></div>
+<aside>
+  <div>
+    <div class="brand"><div class="logo">🚀</div><span>MathVerse K-8</span></div>
+    <nav class="nav-list">
+      <button class="nav-item active" onclick="go('home',this)">🏠 Learning Dashboard</button>
+      <button class="nav-item" onclick="go('puzzles',this)">🧩 Target Puzzles</button>
+      <button class="nav-item" onclick="go('geom',this)">📐 2D & 3D Geometry</button>
+      <button class="nav-item" onclick="go('angles',this)">📏 Angles & Triangles</button>
+      <button class="nav-item" onclick="go('algebra',this)">📈 Algebra & Graphing</button>
+      <button class="nav-item" onclick="go('fractions',this)">🍕 Fractions & Percents</button>
+      <button class="nav-item" onclick="go('boss',this)">⚡ 60s Boss Battle</button>
+      <button class="nav-item" onclick="go('shop',this)">🏆 Trophies & Shop</button>
+    </nav>
+  </div>
+  <div class="side-footer">
+    <div>🛡️ <strong>Classroom Safe</strong><br>Zero student tracking • 100% local</div>
+    <a href="https://buymeacoffee.com/maria8" target="_blank" rel="noopener" style="background:#ffdd00;color:#000;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;text-align:center;">☕ Buy Me a Coffee</a>
+  </div>
+</aside>
+
+<div class="shell">
+  <header>
+    <div class="grade-select">
+      <span style="font-size:.84rem;font-weight:700;color:var(--mut);">Grade Path:</span>
+      <select id="gradeBand" onchange="setGrade()">
+        <option value="k2">Grades K–2 (Foundations)</option>
+        <option value="35" selected>Grades 3–5 (Elementary)</option>
+        <option value="68">Grades 6–8 (Pre-Algebra & 3D)</option>
+      </select>
+    </div>
     <div class="hud">
       <div class="pill">🏆 Lvl <span id="lvl">1</span></div>
       <div class="pill">⭐ <span id="xp">0</span> XP <div class="bar"><div class="fill" id="xpFill"></div></div></div>
       <div class="pill">🔥 <span id="streak">0</span></div>
-      <div class="pill" id="badgePill" style="display:none;background:#fef3c7;color:#b45309;">🔥 Math Master</div>
+      <div class="pill" id="badgePill" style="display:none;background:#fef3c7;color:#b45309;">🔥 Pro</div>
       <button class="pill" style="cursor:pointer;" onclick="toggleDark()" id="darkBtn">🌙</button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
-  <div class="card" style="padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-    <div><strong>🏅 Daily Mastery Goal:</strong> Solve 5 problems across any topic today for <strong>+50 Bonus XP</strong>!</div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div class="bar" style="width:120px;"><div class="fill" id="dailyFill"></div></div>
-      <strong id="dailyText">0 / 5</strong>
-    </div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" onclick="openTab('geom',this)">📐 2D & 3D Geometry</button>
-    <button class="tab" onclick="openTab('angles',this)">📏 Angles & Triangles</button>
-    <button class="tab" onclick="openTab('algebra',this)">📈 Algebra & Graphing</button>
-    <button class="tab" onclick="openTab('fractions',this)">🍕 Fractions & Percents</button>
-    <button class="tab" onclick="openTab('quiz',this)">📝 Adaptive Quiz</button>
-    <button class="tab" onclick="openTab('shop',this)">🛒 XP Shop</button>
-  </div>
-
-  <div id="tab-geom" class="panel active">
-    <div class="grid">
-      <div class="card">
-        <h2>2D & 3D Geometry Studio</h2>
-        <p class="subtext">Explore area, perimeter, circumference, and 3D volume with step-by-step tutoring.</p>
-        <div class="s-btns">
-          <button class="s-btn active" onclick="setShape('triangle',this)">🔺 Triangle</button>
-          <button class="s-btn" onclick="setShape('circle',this)">⚪ Circle</button>
-          <button class="s-btn" onclick="setShape('rectangle',this)">🟦 Rectangle</button>
-          <button class="s-btn" onclick="setShape('trapezoid',this)">📏 Trapezoid</button>
-          <button class="s-btn" onclick="setShape('cube',this)">🧊 3D Cube</button>
-          <button class="s-btn" onclick="setShape('sphere',this)">⚽ 3D Sphere</button>
-          <button class="s-btn" onclick="setShape('cone',this)">🍦 3D Cone</button>
-          <button class="s-btn" onclick="setShape('cylinder',this)">🥫 3D Cylinder</button>
-        </div>
-        <div id="formulaText" style="font-weight:700;color:var(--pri);margin-bottom:12px;"></div>
-        <div class="inputs" id="shapeInputs"></div>
-        <div class="box" id="tutorOut"></div>
-      </div>
-      <div class="card">
-        <h2>🎨 Live Blueprint Visualizer</h2>
-        <p class="subtext">Updates and scales automatically as you change dimensions.</p>
-        <canvas id="canvas" width="500" height="350"></canvas>
-      </div>
-    </div>
-  </div>
-
-  <div id="tab-angles" class="panel">
-    <div class="grid">
-      <div class="card">
-        <h2>📏 Interactive Protractor & Angle Lab</h2>
-        <p class="subtext">Adjust the angle slider or solve for the missing third angle in a triangle.</p>
-        <label>Angle Measure: <strong id="angVal">45</strong>° (<span id="angType">Acute Angle</span>)</label>
-        <input type="range" id="angSlider" min="1" max="180" value="45" oninput="drawAngle()" style="margin:8px 0 18px;" />
-        <h3 style="font-size:1rem;margin-bottom:8px;">🔺 Triangle Missing Angle Solver (Sum = 180°)</h3>
-        <div class="inputs">
-          <div><label>Angle A (°)</label><input type="number" id="angA" value="60" oninput="solveTriAngle()" /></div>
-          <div><label>Angle B (°)</label><input type="number" id="angB" value="50" oninput="solveTriAngle()" /></div>
-        </div>
-        <div class="box" id="angOut"></div>
-      </div>
-      <div class="card">
-        <h2>🧭 Live Visual Protractor</h2>
-        <canvas id="angCanvas" width="500" height="350" style="margin-top:12px;"></canvas>
-      </div>
-    </div>
-  </div>
-
-  <div id="tab-algebra" class="panel">
-    <div class="grid">
-      <div class="card">
-        <h2>📈 Linear Equation Plotter (y = mx + b)</h2>
-        <p class="subtext">Change slope (m) and y-intercept (b) to graph lines live, or solve one-step/two-step equations.</p>
-        <div class="inputs">
-          <div><label>Slope (m)</label><input type="number" step="0.5" id="algM" value="2" oninput="drawGraph()" /></div>
-          <div><label>Y-Intercept (b)</label><input type="number" id="algB" value="1" oninput="drawGraph()" /></div>
-        </div>
-        <div class="box" id="algGraphOut" style="margin-bottom:18px;"></div>
-        <h3 style="font-size:1rem;margin-bottom:8px;">🧮 Two-Step Equation Solver (ax + b = c)</h3>
-        <div class="inputs">
-          <div><label>a</label><input type="number" id="eqA" value="3" oninput="solveEq()" /></div>
-          <div><label>b</label><input type="number" id="eqB" value="4" oninput="solveEq()" /></div>
-          <div><label>c (Equals)</label><input type="number" id="eqC" value="19" oninput="solveEq()" /></div>
-        </div>
-        <div class="box" id="eqOut"></div>
-      </div>
-      <div class="card">
-        <h2>🌐 Coordinate Plane (-10 to 10)</h2>
-        <canvas id="algCanvas" width="500" height="380" style="margin-top:12px;"></canvas>
-      </div>
-    </div>
-  </div>
-  <div id="tab-fractions" class="panel">
-    <div class="grid">
-      <div class="card">
-        <h2>🍕 Fractions, Decimals & Percents</h2>
-        <p class="subtext">Adjust numerator and denominator to visualize parts of a whole and convert values.</p>
-        <div class="inputs">
-          <div><label>Numerator (Top)</label><input type="number" id="fracN" value="3" min="0" oninput="drawFrac()" /></div>
-          <div><label>Denominator (Bottom)</label><input type="number" id="fracD" value="4" min="1" oninput="drawFrac()" /></div>
-        </div>
-        <div class="box" id="fracOut"></div>
-      </div>
-      <div class="card">
-        <h2>🥧 Visual Fraction Model</h2>
-        <canvas id="fracCanvas" width="500" height="320" style="margin-top:12px;"></canvas>
-      </div>
-    </div>
-  </div>
-
-  <div id="tab-quiz" class="panel">
-    <div class="card" style="max-width:680px;margin:auto;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-        <h2>📝 All-Around Math Quiz</h2>
-        <div>🏆 Solved: <strong id="score">0</strong></div>
-      </div>
-      <div class="inputs">
+  <main>
+    <section id="tab-home" class="panel active">
+      <div class="hero-banner">
         <div>
-          <label>Topic</label>
-          <select id="qTopic" onchange="newQ()">
-            <option value="mixed">🌟 Mixed All-Topics</option>
-            <option value="geom">📐 2D & 3D Geometry</option>
-            <option value="angles">📏 Angles & Triangles</option>
-            <option value="algebra">📈 Algebra Equations</option>
-            <option value="fractions">🍕 Fractions & Percents</option>
-          </select>
+          <h1 style="font-size:1.55rem;margin-bottom:6px;">Welcome back to MathVerse K-8!</h1>
+          <p style="opacity:.9;max-width:520px;font-size:.94rem;">Interactive lessons, visual labs, and mastery challenges built for K–8 learners.</p>
         </div>
-        <div>
-          <label>Difficulty</label>
-          <select id="diff" onchange="newQ()">
-            <option value="easy">Easy (+15 XP)</option>
-            <option value="medium">Medium (+25 XP)</option>
-            <option value="hard">Hard (+40 XP)</option>
-          </select>
+        <button class="btn" style="background:#fff;color:#312e81;font-weight:800;" onclick="go('puzzles',document.querySelectorAll('.nav-item')[1])">▶ Start Daily Puzzle</button>
+      </div>
+
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div><strong>🏅 Daily Mastery Goal:</strong> Solve 5 puzzles or boss questions today for <strong>+50 Bonus XP</strong>!</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="bar" style="width:130px;"><div class="fill" id="dailyFill"></div></div>
+          <strong id="dailyText">0 / 5</strong>
         </div>
       </div>
-      <canvas id="quizCanvas" width="500" height="200" style="margin-bottom:14px;"></canvas>
-      <h3 id="qText" style="margin-bottom:12px;"></h3>
-      <div style="display:flex;gap:10px;">
-        <input type="number" step="any" id="qAns" placeholder="Enter your answer..." onkeydown="if(event.key==='Enter') checkQ()" />
-        <button class="btn" style="width:auto;padding:0 24px;" onclick="checkQ()">Submit</button>
-      </div>
-      <div class="box" id="qFeedback" style="display:none;"></div>
-    </div>
-  </div>
 
-  <div id="tab-shop" class="panel">
-    <div class="grid-3">
-      <div class="card">
-        <h3>🌈 Rainbow Studio Theme</h3>
-        <p class="subtext">Unlock vibrant pastel rainbow gradients and pink accents.</p>
-        <p style="font-weight:800;color:var(--pri);margin-bottom:10px;">Cost: 100 XP</p>
-        <button class="btn" id="rainbowBtn" onclick="buyTheme('rainbow')">Buy Theme</button>
+      <h2 style="font-size:1.15rem;margin-bottom:12px;">📊 Your Curriculum Mastery</h2>
+      <div class="grid-cards">
+        <div class="card" style="margin:0;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>📐 Geometry</strong><span id="m-geom">0%</span></div>
+          <div class="bar" style="width:100%;height:9px;margin-bottom:12px;"><div class="fill" id="b-geom"></div></div>
+          <button class="btn" style="width:100%;" onclick="go('geom',document.querySelectorAll('.nav-item')[2])">Open 2D & 3D Lab</button>
+        </div>
+        <div class="card" style="margin:0;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>📏 Angles</strong><span id="m-angles">0%</span></div>
+          <div class="bar" style="width:100%;height:9px;margin-bottom:12px;"><div class="fill" id="b-angles"></div></div>
+          <button class="btn" style="width:100%;" onclick="go('angles',document.querySelectorAll('.nav-item')[3])">Open Protractor Lab</button>
+        </div>
+        <div class="card" style="margin:0;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>📈 Algebra</strong><span id="m-algebra">0%</span></div>
+          <div class="bar" style="width:100%;height:9px;margin-bottom:12px;"><div class="fill" id="b-algebra"></div></div>
+          <button class="btn" style="width:100%;" onclick="go('algebra',document.querySelectorAll('.nav-item')[4])">Open Graphing Lab</button>
+        </div>
+        <div class="card" style="margin:0;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>🍕 Fractions</strong><span id="m-fractions">0%</span></div>
+          <div class="bar" style="width:100%;height:9px;margin-bottom:12px;"><div class="fill" id="b-fractions"></div></div>
+          <button class="btn" style="width:100%;" onclick="go('fractions',document.querySelectorAll('.nav-item')[5])">Open Fraction Lab</button>
+        </div>
       </div>
-      <div class="card">
-        <h3>⚡ Neon Cyber Theme</h3>
-        <p class="subtext">Unlock a futuristic dark electric-cyan math studio theme.</p>
-        <p style="font-weight:800;color:var(--pri);margin-bottom:10px;">Cost: 150 XP</p>
-        <button class="btn" id="cyberBtn" onclick="buyTheme('cyber')">Buy Theme</button>
-      </div>
-      <div class="card">
-        <h3>🔥 Math Master Badge</h3>
-        <p class="subtext">Equip an exclusive Math Master badge in your top player HUD.</p>
-        <p style="font-weight:800;color:var(--pri);margin-bottom:10px;">Cost: 50 XP</p>
-        <button class="btn" id="badgeBtn" onclick="buyBadge()">Buy Badge</button>
-      </div>
-    </div>
-  </div>
-</main>
+    </section>
 
+    <section id="tab-puzzles" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🧩 Interactive Discovery Puzzles</h2>
+          <p class="subtext">Drag the slider to solve hands-on visual math challenges—just like Brilliant!</p>
+          <div class="s-btns" style="grid-template-columns:repeat(3,1fr);">
+            <button class="s-btn active" onclick="setPuzzle('star',this)">⭐ Hit the Star</button>
+            <button class="s-btn" onclick="setPuzzle('area',this)">🟦 Target Area</button>
+            <button class="s-btn" onclick="setPuzzle('angle',this)">🧭 Angle Sniper</button>
+          </div>
+          <div class="box" id="puzPrompt" style="font-weight:700;margin-bottom:14px;"></div>
+          <label id="puzSliderLbl">Adjust Value: <strong id="puzSliderVal">1</strong></label>
+          <input type="range" id="puzSlider" min="-5" max="10" step="0.5" value="1" oninput="updatePuzzle()" style="width:100%;margin:8px 0 16px;" />
+          <button class="btn" style="width:100%;" onclick="checkPuzzle()">✅ Lock In Answer (+25 XP)</button>
+          <div class="box" id="puzFeedback" style="display:none;"></div>
+        </div>
+        <div class="card">
+          <h2>🎯 Live Puzzle Canvas</h2>
+          <canvas id="puzCanvas" width="500" height="350" style="margin-top:12px;"></canvas>
+        </div>
+      </div>
+    </section>
+    <section id="tab-geom" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📐 2D & 3D Geometry Lab</h2>
+          <p class="subtext">Switch between 2D shapes and 3D solids for live blueprints and step-by-step tutoring.</p>
+          <div class="s-btns">
+            <button class="s-btn active" onclick="setShape('triangle',this)">🔺 Triangle</button>
+            <button class="s-btn" onclick="setShape('circle',this)">⚪ Circle</button>
+            <button class="s-btn" onclick="setShape('rectangle',this)">🟦 Rectangle</button>
+            <button class="s-btn" onclick="setShape('trapezoid',this)">📏 Trapezoid</button>
+            <button class="s-btn" onclick="setShape('cube',this)">🧊 3D Cube</button>
+            <button class="s-btn" onclick="setShape('sphere',this)">⚽ 3D Sphere</button>
+            <button class="s-btn" onclick="setShape('cone',this)">🍦 3D Cone</button>
+            <button class="s-btn" onclick="setShape('cylinder',this)">🥫 3D Cylinder</button>
+          </div>
+          <div id="formulaText" style="font-weight:700;color:var(--pri);margin-bottom:12px;"></div>
+          <div class="inputs" id="shapeInputs"></div>
+          <div class="box" id="tutorOut"></div>
+        </div>
+        <div class="card">
+          <h2>🎨 Live Blueprint Visualizer</h2>
+          <canvas id="canvas" width="500" height="350" style="margin-top:12px;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-angles" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📏 Protractor & Triangle Angle Solver</h2>
+          <p class="subtext">Explore Acute, Right, Obtuse, and Straight angles, or calculate missing triangle angles.</p>
+          <label>Angle Measure: <strong id="angVal">45</strong>° (<span id="angType">Acute Angle</span>)</label>
+          <input type="range" id="angSlider" min="1" max="180" value="45" oninput="drawAngle()" style="width:100%;margin:8px 0 18px;" />
+          <h3 style="font-size:1rem;margin-bottom:8px;">🔺 Missing Angle in a Triangle (Sum = 180°)</h3>
+          <div class="inputs">
+            <div><label>Angle A (°)</label><input type="number" id="angA" value="60" oninput="solveTriAngle()" /></div>
+            <div><label>Angle B (°)</label><input type="number" id="angB" value="50" oninput="solveTriAngle()" /></div>
+          </div>
+          <div class="box" id="angOut"></div>
+        </div>
+        <div class="card">
+          <h2>🧭 Visual Protractor</h2>
+          <canvas id="angCanvas" width="500" height="350" style="margin-top:12px;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-algebra" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📈 Algebra Graphing & Equation Solver</h2>
+          <p class="subtext">Plot linear functions (y = mx + b) or solve two-step equations step-by-step.</p>
+          <div class="inputs">
+            <div><label>Slope (m)</label><input type="number" step="0.5" id="algM" value="2" oninput="drawGraph()" /></div>
+            <div><label>Y-Intercept (b)</label><input type="number" id="algB" value="1" oninput="drawGraph()" /></div>
+          </div>
+          <div class="box" id="algGraphOut" style="margin-bottom:18px;"></div>
+          <h3 style="font-size:1rem;margin-bottom:8px;">🧮 Two-Step Equation Solver (ax + b = c)</h3>
+          <div class="inputs">
+            <div><label>a</label><input type="number" id="eqA" value="3" oninput="solveEq()" /></div>
+            <div><label>b</label><input type="number" id="eqB" value="4" oninput="solveEq()" /></div>
+            <div><label>c (Equals)</label><input type="number" id="eqC" value="19" oninput="solveEq()" /></div>
+          </div>
+          <div class="box" id="eqOut"></div>
+        </div>
+        <div class="card">
+          <h2>🌐 Coordinate Plane (-10 to 10)</h2>
+          <canvas id="algCanvas" width="500" height="380" style="margin-top:12px;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fractions" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🍕 Fractions, Decimals & Percents</h2>
+          <p class="subtext">See how numerators and denominators translate into visual slices, decimals, and percentages.</p>
+          <div class="inputs">
+            <div><label>Numerator (Top)</label><input type="number" id="fracN" value="3" min="0" oninput="drawFrac()" /></div>
+            <div><label>Denominator (Bottom)</label><input type="number" id="fracD" value="4" min="1" oninput="drawFrac()" /></div>
+          </div>
+          <div class="box" id="fracOut"></div>
+        </div>
+        <div class="card">
+          <h2>🥧 Visual Fraction Model</h2>
+          <canvas id="fracCanvas" width="500" height="320" style="margin-top:12px;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-boss" class="panel">
+      <div class="card" style="max-width:640px;margin:auto;text-align:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div class="pill">⏱️ Time: <strong id="bossTime">60</strong>s</div>
+          <div class="pill">🔥 Combo: <strong id="bossCombo">1×</strong></div>
+          <div class="pill">🏆 Best: <strong id="bossBest">0</strong></div>
+        </div>
+        <h2>⚡ 60-Second Math Boss Battle</h2>
+        <p class="subtext">Questions automatically adapt to your selected Grade Path in the top bar!</p>
+        <div id="bossStartBox">
+          <button class="btn" style="padding:14px 28px;font-size:1.05rem;" onclick="startBoss()">🚀 Start 60s Challenge</button>
+        </div>
+        <div id="bossPlayBox" style="display:none;">
+          <div class="box" style="font-size:1.45rem;font-weight:800;margin-bottom:14px;text-align:center;" id="bossQ">3 + 4 = ?</div>
+          <div style="display:flex;gap:10px;max-width:360px;margin:auto;">
+            <input type="number" step="any" id="bossAns" placeholder="Answer..." onkeydown="if(event.key==='Enter') submitBoss()" />
+            <button class="btn" onclick="submitBoss()">Go</button>
+          </div>
+          <div style="margin-top:14px;font-weight:700;color:var(--pri);">Current Run Score: <span id="bossScore">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-shop" class="panel">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">🏅 Unlocked Achievements & Trophy Case</h2>
+      <div class="grid-cards" id="trophyGrid"></div>
+
+      <h2 style="font-size:1.2rem;margin:20px 0 12px;">🛒 XP Studio Upgrades</h2>
+      <div class="grid-cards">
+        <div class="card" style="margin:0;">
+          <h3>🌈 Pastel Rainbow Theme</h3>
+          <p class="subtext">Vibrant pink & pastel workspace styling.</p>
+          <p style="font-weight:800;color:var(--pri);margin-bottom:10px;">Cost: 100 XP</p>
+          <button class="btn" style="width:100%;" id="rainbowBtn" onclick="buyTheme('rainbow')">Buy Theme</button>
+        </div>
+        <div class="card" style="margin:0;">
+          <h3>⚡ Neon Cyber Theme</h3>
+          <p class="subtext">Electric cyan futuristic dark theme.</p>
+          <p style="font-weight:800;color:var(--pri);margin-bottom:10px;">Cost: 150 XP</p>
+          <button class="btn" style="width:100%;" id="cyberBtn" onclick="buyTheme('cyber')">Buy Theme</button>
+        </div>
+        <div class="card" style="margin:0;">
+          <h3>🔥 Pro Math Badge</h3>
+          <p class="subtext">Equip the Pro badge in your top player HUD.</p>
+          <p style="font-weight:800;color:var(--pri);margin-bottom:10px;">Cost: 50 XP</p>
+          <button class="btn" style="width:100%;" id="badgeBtn" onclick="buyBadge()">Buy Badge</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
 <div id="toast"></div>
-<footer>
-  <div>🚀 <strong>MathVerse K-8</strong> • Complete Interactive Math Studio</div>
-  <a href="https://buymeacoffee.com/maria8" target="_blank" rel="noopener" style="background:#ffdd00;color:#000;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:10px;">☕ Buy Me a Coffee</a>
-</footer>
 <script>
-const S = JSON.parse(localStorage.getItem("mathVerseK8") || '{"xp":0,"streak":0,"score":0,"daily":0}');
-const save = () => { localStorage.setItem("mathVerseK8", JSON.stringify(S)); syncUI(); };
+const S = JSON.parse(localStorage.getItem("mvPlatformV1") || '{"xp":0,"streak":0,"daily":0,"best":0,"grade":"35","m":{"geom":0,"angles":0,"algebra":0,"fractions":0}}');
+const save = () => { localStorage.setItem("mvPlatformV1", JSON.stringify(S)); syncUI(); };
 const toast = m => { const t = document.getElementById("toast"); t.innerText = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); };
 
-function playChime() {
+function chime() {
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "triangle"; o.frequency.setValueAtTime(587.33, ctx.currentTime);
-    o.frequency.setValueAtTime(880, ctx.currentTime + 0.1);
-    g.gain.setValueAtTime(0.15, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.35);
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(587.33, c.currentTime);
+    o.frequency.setValueAtTime(880, c.currentTime + 0.1);
+    g.gain.setValueAtTime(0.14, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.35);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.35);
   } catch (e) {}
 }
 
@@ -259,47 +359,167 @@ function syncUI() {
   document.getElementById("xp").innerText = S.xp;
   document.getElementById("xpFill").style.width = (S.xp % 100) + "%";
   document.getElementById("streak").innerText = S.streak;
-  document.getElementById("score").innerText = S.score;
+  document.getElementById("bossBest").innerText = S.best;
+  document.getElementById("gradeBand").value = S.grade || "35";
   document.getElementById("dailyText").innerText = Math.min(S.daily, 5) + " / 5";
   document.getElementById("dailyFill").style.width = Math.min((S.daily / 5) * 100, 100) + "%";
+
+  ["geom","angles","algebra","fractions"].forEach(k => {
+    const val = Math.min(S.m[k] || 0, 100);
+    document.getElementById("m-" + k).innerText = val + "%";
+    document.getElementById("b-" + k).style.width = val + "%";
+  });
+
   document.body.className = "";
   if (S.dark) document.body.classList.add("dark");
-  if (S.activeTheme) document.body.classList.add(S.activeTheme);
+  if (S.theme) document.body.classList.add(S.theme);
   document.getElementById("darkBtn").innerText = S.dark ? "☀️" : "🌙";
-  if (S.hasBadge) { document.getElementById("badgePill").style.display = "flex"; const b = document.getElementById("badgeBtn"); b.innerText = "Equipped ✓"; b.disabled = true; }
-  if (S.hasRainbow) document.getElementById("rainbowBtn").innerText = S.activeTheme === "rainbow" ? "Active ✓" : "Equip";
-  if (S.hasCyber) document.getElementById("cyberBtn").innerText = S.activeTheme === "cyber" ? "Active ✓" : "Equip";
+
+  if (S.badge) { document.getElementById("badgePill").style.display = "flex"; const b = document.getElementById("badgeBtn"); b.innerText = "Equipped ✓"; b.disabled = true; }
+  if (S.hasRainbow) document.getElementById("rainbowBtn").innerText = S.theme === "rainbow" ? "Active ✓" : "Equip";
+  if (S.hasCyber) document.getElementById("cyberBtn").innerText = S.theme === "cyber" ? "Active ✓" : "Equip";
+  renderTrophies();
 }
 
-function addXP(n) {
+function addXP(n, topic) {
   const oldL = Math.floor(S.xp / 100) + 1;
   S.xp += n;
+  if (topic && S.m[topic] !== undefined) S.m[topic] = Math.min(100, (S.m[topic] || 0) + 10);
   const newL = Math.floor(S.xp / 100) + 1;
-  if (newL > oldL) toast("🎉 LEVEL UP! You reached Level " + newL + "!");
+  if (newL > oldL) toast("🎉 LEVEL UP! You are now Level " + newL + "!");
   save();
 }
 
-function toggleDark() { S.dark = !S.dark; save(); drawAll(); }
-function openTab(name, btn) {
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+function renderTrophies() {
+  const list = [
+    { name: "First Steps", desc: "Earn 50+ XP", ok: S.xp >= 50, icon: "🌟" },
+    { name: "Hot Streak", desc: "Reach a 5-answer streak", ok: S.streak >= 5, icon: "🔥" },
+    { name: "Boss Slayer", desc: "Score 8+ in 60s Boss Battle", ok: S.best >= 8, icon: "⚡" },
+    { name: "Geometry Pro", desc: "Reach 50% Geometry Mastery", ok: (S.m.geom || 0) >= 50, icon: "📐" }
+  ];
+  document.getElementById("trophyGrid").innerHTML = list.map(t =>
+    '<div class="card" style="margin:0;opacity:' + (t.ok ? '1' : '0.45') + ';">' +
+    '<div style="font-size:1.6rem;margin-bottom:6px;">' + (t.ok ? t.icon : '🔒') + '</div>' +
+    '<strong>' + t.name + '</strong><p class="subtext" style="margin:2px 0 0;">' + t.desc + '</p></div>'
+  ).join("");
+}
+
+function go(tab, btn) {
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active"); document.getElementById("tab-" + name).classList.add("active");
+  btn.classList.add("active");
+  document.getElementById("tab-" + tab).classList.add("active");
   drawAll();
 }
 
+function setGrade() { S.grade = document.getElementById("gradeBand").value; save(); toast("📚 Switched Grade Path!"); }
+function toggleDark() { S.dark = !S.dark; save(); drawAll(); }
 function buyTheme(t) {
-  const cost = t === "rainbow" ? 100 : 150;
-  const flag = t === "rainbow" ? "hasRainbow" : "hasCyber";
-  if (S[flag]) { S.activeTheme = S.activeTheme === t ? "" : t; save(); drawAll(); return; }
-  if (S.xp >= cost) { S.xp -= cost; S[flag] = true; S.activeTheme = t; toast("🎨 Theme Unlocked!"); save(); drawAll(); }
+  const cost = t === "rainbow" ? 100 : 150, key = t === "rainbow" ? "hasRainbow" : "hasCyber";
+  if (S[key]) { S.theme = S.theme === t ? "" : t; save(); drawAll(); return; }
+  if (S.xp >= cost) { S.xp -= cost; S[key] = true; S.theme = t; toast("🎨 Theme Unlocked!"); save(); drawAll(); }
   else toast("❌ Need " + cost + " XP!");
 }
-
 function buyBadge() {
-  if (S.xp >= 50) { S.xp -= 50; S.hasBadge = true; toast("🔥 Math Master Badge Unlocked!"); save(); }
+  if (S.xp >= 50) { S.xp -= 50; S.badge = true; toast("🔥 Pro Badge Unlocked!"); save(); }
   else toast("❌ Need 50 XP!");
 }
 
+// --- INTERACTIVE DISCOVERY PUZZLES ---
+let puzMode = "star", puzTarget = {};
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+function setPuzzle(m, btn) {
+  puzMode = m;
+  document.querySelectorAll("#tab-puzzles .s-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  newPuzzle();
+}
+
+function newPuzzle() {
+  const sl = document.getElementById("puzSlider");
+  document.getElementById("puzFeedback").style.display = "none";
+  if (puzMode === "star") {
+    const m = rnd(-2, 3) || 1, x = rnd(2, 6), b = rnd(-3, 3), y = m * x + b;
+    puzTarget = { m, b, x, y };
+    sl.min = -4; sl.max = 5; sl.step = 0.5; sl.value = 0;
+    document.getElementById("puzPrompt").innerHTML = "⭐ <strong>Hit the Star!</strong> Adjust the <strong>slope (m)</strong> of <code>y = mx + (" + b + ")</code> so the line passes right through the gold star at <strong>(" + x + ", " + y + ")</strong>.";
+    document.getElementById("puzSliderLbl").innerHTML = 'Slope (m): <strong id="puzSliderVal">0</strong>';
+  } else if (puzMode === "area") {
+    const w = rnd(4, 8), targetA = w * rnd(4, 10);
+    puzTarget = { w, targetA, ansL: targetA / w };
+    sl.min = 1; sl.max = 15; sl.step = 1; sl.value = 2;
+    document.getElementById("puzPrompt").innerHTML = "🟦 <strong>Target Area!</strong> Width is fixed at <strong>" + w + "</strong>. Slide the <strong>Length</strong> until the rectangle's area equals <strong>" + targetA + " sq units</strong>.";
+    document.getElementById("puzSliderLbl").innerHTML = 'Length: <strong id="puzSliderVal">2</strong>';
+  } else {
+    const targetDeg = rnd(3, 16) * 10;
+    puzTarget = { targetDeg };
+    sl.min = 10; sl.max = 170; sl.step = 5; sl.value = 20;
+    document.getElementById("puzPrompt").innerHTML = "🧭 <strong>Angle Sniper!</strong> Drag the protractor beam to match an angle of exactly <strong>" + targetDeg + "°</strong>.";
+    document.getElementById("puzSliderLbl").innerHTML = 'Angle: <strong id="puzSliderVal">20</strong>°';
+  }
+  updatePuzzle();
+}
+
+function updatePuzzle() {
+  const v = +document.getElementById("puzSlider").value;
+  document.getElementById("puzSliderVal").innerText = v;
+  const c = document.getElementById("puzCanvas"), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, 500, 350);
+  const isD = S.dark || S.theme === "cyber";
+  ctx.font = "bold 14px system-ui"; ctx.fillStyle = isD ? "#fff" : "#0f172a";
+
+  if (puzMode === "star") {
+    const cx = 250, cy = 175, st = 18;
+    ctx.strokeStyle = isD ? "#1e293b" : "#e2e8f0"; ctx.lineWidth = 1;
+    for (let i = -10; i <= 10; i++) {
+      ctx.beginPath(); ctx.moveTo(cx + i*st, 10); ctx.lineTo(cx + i*st, 340); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(70, cy + i*st); ctx.lineTo(430, cy + i*st); ctx.stroke();
+    }
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, 10); ctx.lineTo(cx, 340); ctx.moveTo(70, cy); ctx.lineTo(430, cy); ctx.stroke();
+    ctx.strokeStyle = "#4f46e5"; ctx.lineWidth = 3; ctx.beginPath();
+    for (let x = -10; x <= 10; x += 0.5) {
+      const y = v * x + puzTarget.b;
+      if (x === -10) ctx.moveTo(cx + x*st, cy - y*st); else ctx.lineTo(cx + x*st, cy - y*st);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(cx + puzTarget.x*st, cy - puzTarget.y*st, 8, 0, Math.PI*2); ctx.fill();
+    ctx.fillText("⭐ (" + puzTarget.x + "," + puzTarget.y + ")", cx + puzTarget.x*st + 10, cy - puzTarget.y*st - 8);
+  } else if (puzMode === "area") {
+    const area = v * puzTarget.w;
+    ctx.fillStyle = "rgba(16,185,129,0.25)"; ctx.fillRect(100, 90, v * 20, puzTarget.w * 18);
+    ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3; ctx.strokeRect(100, 90, v * 20, puzTarget.w * 18);
+    ctx.fillStyle = isD ? "#fff" : "#0f172a";
+    ctx.fillText("Current Area = " + area + " / Target = " + puzTarget.targetA, 100, 65);
+  } else {
+    const rad = (v * Math.PI) / 180;
+    ctx.beginPath(); ctx.arc(250, 260, 150, Math.PI, 0); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(250, 260); ctx.lineTo(400, 260);
+    ctx.moveTo(250, 260); ctx.lineTo(250 + 150*Math.cos(rad), 260 - 150*Math.sin(rad));
+    ctx.strokeStyle = "#4f46e5"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillText("Beam Angle: " + v + "°", 190, 60);
+  }
+}
+
+function checkPuzzle() {
+  const v = +document.getElementById("puzSlider").value, fb = document.getElementById("puzFeedback");
+  fb.style.display = "block";
+  let ok = false, topic = "algebra";
+  if (puzMode === "star") { ok = Math.abs(v - puzTarget.m) < 0.01; topic = "algebra"; }
+  else if (puzMode === "area") { ok = v === puzTarget.ansL; topic = "geom"; }
+  else { ok = v === puzTarget.targetDeg; topic = "angles"; }
+
+  if (ok) {
+    chime(); S.streak++; S.daily++;
+    if (S.daily === 5) addXP(50);
+    addXP(25, topic);
+    fb.innerHTML = "🎉 <strong>Nailed it!</strong> +25 XP & +10% Mastery earned!";
+    setTimeout(newPuzzle, 1500);
+  } else {
+    fb.innerHTML = "❌ Not quite on target yet—keep adjusting the slider and try again!";
+  }
+}
 let curShape = "triangle";
 const shapes = {
   triangle: { f: "Area = (base × height) ÷ 2 | Perimeter = base + s₁ + s₂", fields: [["b","Base",10],["h","Height",6],["s1","Side 1",8],["s2","Side 2",8]] },
@@ -314,7 +534,7 @@ const shapes = {
 
 function setShape(s, btn) {
   curShape = s;
-  document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll("#tab-geom .s-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById("formulaText").innerText = shapes[s].f;
   document.getElementById("shapeInputs").innerHTML = shapes[s].fields.map(item =>
@@ -325,17 +545,18 @@ function setShape(s, btn) {
 
 function drawShape() {
   const c = document.getElementById("canvas"), ctx = c.getContext("2d"), out = document.getElementById("tutorOut");
+  const isD = S.dark || S.theme === "cyber";
   ctx.clearRect(0, 0, 500, 350);
-  ctx.fillStyle = S.dark || S.activeTheme === "cyber" ? "#0d1322" : "#f8fafc"; ctx.fillRect(0, 0, 500, 350);
-  ctx.strokeStyle = S.dark || S.activeTheme === "cyber" ? "#1e293b" : "#e2e8f0";
+  ctx.fillStyle = isD ? "#0d1322" : "#f8fafc"; ctx.fillRect(0, 0, 500, 350);
+  ctx.strokeStyle = isD ? "#1e293b" : "#e2e8f0"; ctx.lineWidth = 1;
   for (let i = 0; i < 500; i += 25) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,350); ctx.stroke(); }
   for (let i = 0; i < 350; i += 25) { ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(500,i); ctx.stroke(); }
-  const lbl = (txt, x, y) => { ctx.font = "bold 14px system-ui"; ctx.fillStyle = S.dark || S.activeTheme === "cyber" ? "#f8fafc" : "#0f172a"; ctx.textAlign = "center"; ctx.fillText(txt, x, y); };
+  const lbl = (txt, x, y) => { ctx.font = "bold 14px system-ui"; ctx.fillStyle = isD ? "#f8fafc" : "#0f172a"; ctx.textAlign = "center"; ctx.fillText(txt, x, y); };
 
   if (curShape === "triangle") {
     const b = +document.getElementById("in_b").value, h = +document.getElementById("in_h").value, s1 = +document.getElementById("in_s1").value, s2 = +document.getElementById("in_s2").value;
     if (b <= 0 || h <= 0 || s1 <= 0 || s2 <= 0) { out.innerHTML = "Enter positive numbers!"; return; }
-    if (b + s1 <= s2 || b + s2 <= s1 || s1 + s2 <= b) { out.innerHTML = "⚠️ <strong>Impossible Triangle!</strong> Any two sides must exceed the third."; return; }
+    if (b + s1 <= s2 || b + s2 <= s1 || s1 + s2 <= b) { out.innerHTML = "⚠️ <strong>Impossible Triangle!</strong> Two sides must exceed the third."; return; }
     const area = (b * h) / 2, perim = b + s1 + s2;
     out.innerHTML = "<strong>Area:</strong> " + area.toFixed(2) + " | <strong>Perimeter:</strong> " + perim.toFixed(2) + "<br><small>Step 1: (" + b + " × " + h + ") ÷ 2 = " + area.toFixed(2) + " • Step 2: " + b + " + " + s1 + " + " + s2 + " = " + perim.toFixed(2) + "</small>";
     const sc = Math.min(300 / b, 190 / h), w = b * sc, ht = h * sc;
@@ -378,9 +599,8 @@ function drawShape() {
     if (s <= 0) { out.innerHTML = "Enter positive side!"; return; }
     const vol = s ** 3, sa = 6 * s * s;
     out.innerHTML = "<strong>Volume:</strong> " + vol.toFixed(2) + " | <strong>Surface Area:</strong> " + sa.toFixed(2) + "<br><small>Step 1: " + s + "³ = " + vol.toFixed(2) + " • Step 2: 6 × " + s + "² = " + sa.toFixed(2) + "</small>";
-    ctx.strokeStyle = "#8b5cf6"; ctx.lineWidth = 3; ctx.fillStyle = "rgba(139,92,246,0.2)";
-    ctx.fillRect(170, 125, 130, 130); ctx.strokeRect(170, 125, 130, 130);
-    ctx.strokeRect(215, 80, 130, 130);
+    ctx.strokeStyle = "#8b5cf6"; ctx.lineWidth = 3;
+    ctx.strokeRect(170, 125, 130, 130); ctx.strokeRect(215, 80, 130, 130);
     [[170,125,215,80],[300,125,345,80],[170,255,215,210],[300,255,345,210]].forEach(l => { ctx.beginPath(); ctx.moveTo(l[0],l[1]); ctx.lineTo(l[2],l[3]); ctx.stroke(); });
     lbl("Side = " + s, 235, 280);
   }
@@ -398,7 +618,7 @@ function drawShape() {
     const r = +document.getElementById("in_r").value, h = +document.getElementById("in_h").value;
     if (r <= 0 || h <= 0) { out.innerHTML = "Enter positive numbers!"; return; }
     const vol = (1/3) * Math.PI * r * r * h;
-    out.innerHTML = "<strong>Volume:</strong> " + vol.toFixed(2) + "<br><small>Step 1: π × " + r + "² × " + h + " = " + (Math.PI*r*r*h).toFixed(2) + " • Step 2: Divide by 3 = " + vol.toFixed(2) + "</small>";
+    out.innerHTML = "<strong>Volume:</strong> " + vol.toFixed(2) + "<br><small>Step 1: π × " + r + "² × " + h + " = " + (Math.PI*r*r*h).toFixed(2) + " • Step 2: ÷ 3 = " + vol.toFixed(2) + "</small>";
     ctx.beginPath(); ctx.moveTo(250, 65); ctx.lineTo(160, 255); ctx.lineTo(340, 255); ctx.closePath(); ctx.fillStyle = "rgba(245,158,11,0.22)"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#f59e0b"; ctx.stroke();
     ctx.beginPath(); ctx.ellipse(250, 255, 90, 26, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     lbl("r = " + r, 295, 248); lbl("h = " + h, 232, 170);
@@ -415,7 +635,6 @@ function drawShape() {
     lbl("r = " + r, 290, 90); lbl("h = " + h, 355, 180);
   }
 }
-
 function drawAngle() {
   const deg = +document.getElementById("angSlider").value;
   document.getElementById("angVal").innerText = deg;
@@ -429,7 +648,7 @@ function drawAngle() {
   ctx.moveTo(250, 260); ctx.lineTo(250 + 160 * Math.cos(rad), 260 - 160 * Math.sin(rad));
   ctx.strokeStyle = "#4f46e5"; ctx.lineWidth = 4; ctx.stroke();
   ctx.beginPath(); ctx.arc(250, 260, 45, -rad, 0); ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3; ctx.stroke();
-  ctx.font = "bold 16px system-ui"; ctx.fillStyle = S.dark || S.activeTheme === "cyber" ? "#fff" : "#0f172a";
+  ctx.font = "bold 16px system-ui"; ctx.fillStyle = S.dark || S.theme === "cyber" ? "#fff" : "#0f172a";
   ctx.fillText(deg + "° — " + type, 150, 50);
 }
 
@@ -446,7 +665,7 @@ function drawGraph() {
   const c = document.getElementById("algCanvas"), ctx = c.getContext("2d");
   ctx.clearRect(0, 0, 500, 380);
   const cx = 250, cy = 190, step = 18;
-  ctx.strokeStyle = S.dark || S.activeTheme === "cyber" ? "#1e293b" : "#e2e8f0"; ctx.lineWidth = 1;
+  ctx.strokeStyle = S.dark || S.theme === "cyber" ? "#1e293b" : "#e2e8f0"; ctx.lineWidth = 1;
   for (let i = -10; i <= 10; i++) {
     ctx.beginPath(); ctx.moveTo(cx + i*step, 10); ctx.lineTo(cx + i*step, 370); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(70, cy + i*step); ctx.lineTo(430, cy + i*step); ctx.stroke();
@@ -468,6 +687,7 @@ function solveEq() {
   const x = (c - b) / a;
   out.innerHTML = "<strong>Solution: x = " + (Number.isInteger(x) ? x : x.toFixed(2)) + "</strong><br><small>Step 1: Subtract " + b + " from " + c + " → " + a + "x = " + (c-b) + "<br>Step 2: Divide by " + a + " → x = " + (Number.isInteger(x) ? x : x.toFixed(2)) + "</small>";
 }
+
 function drawFrac() {
   const n = Math.max(0, +document.getElementById("fracN").value || 0);
   const d = Math.max(1, +document.getElementById("fracD").value || 1);
@@ -481,90 +701,84 @@ function drawFrac() {
     const end = ((i + 1) * 2 * Math.PI) / slices - Math.PI / 2;
     ctx.beginPath(); ctx.moveTo(250, 160); ctx.arc(250, 160, 115, start, end); ctx.closePath();
     ctx.fillStyle = i < filled ? "rgba(79,70,229,0.75)" : "rgba(148,163,184,0.18)";
-    ctx.fill(); ctx.strokeStyle = S.dark || S.activeTheme === "cyber" ? "#0f172a" : "#fff"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fill(); ctx.strokeStyle = S.dark || S.theme === "cyber" ? "#0f172a" : "#fff"; ctx.lineWidth = 2; ctx.stroke();
   }
 }
 
-let curQ = {};
-const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+// --- 60s BOSS BATTLE ---
+let bossTimer = null, bossLeft = 60, bossRun = 0, bossCombo = 1, bossCur = {};
 
-function newQ() {
-  let topic = document.getElementById("qTopic").value;
-  if (topic === "mixed") {
-    const all = ["geom", "angles", "algebra", "fractions"];
-    topic = all[rnd(0, all.length - 1)];
+function makeBossQ() {
+  const g = S.grade || "35";
+  if (g === "k2") {
+    const a = rnd(2, 15), b = rnd(2, 15);
+    bossCur = { q: a + " + " + b + " = ?", a: a + b, topic: "algebra" };
+  } else if (g === "35") {
+    const t = rnd(1, 3);
+    if (t === 1) { const l = rnd(3, 12), w = rnd(2, 9); bossCur = { q: "Rectangle Area (" + l + " × " + w + ") = ?", a: l * w, topic: "geom" }; }
+    else if (t === 2) { const a = rnd(40, 80), b = rnd(40, 70); bossCur = { q: "Triangle angles " + a + "° & " + b + "°. 3rd angle?", a: 180 - a - b, topic: "angles" }; }
+    else { bossCur = { q: "Convert 3/4 to a percentage (%):", a: 75, topic: "fractions" }; }
+  } else {
+    const t = rnd(1, 3);
+    if (t === 1) { const s = rnd(2, 6); bossCur = { q: "3D Cube Volume (side = " + s + ") = ?", a: s ** 3, topic: "geom" }; }
+    else if (t === 2) { const a = rnd(2, 6), x = rnd(2, 10), b = rnd(1, 12); bossCur = { q: "Solve x: " + a + "x + " + b + " = " + (a*x + b), a: x, topic: "algebra" }; }
+    else { const a = rnd(30, 85), b = rnd(30, 80); bossCur = { q: "180° - " + a + "° - " + b + "° = ?", a: 180 - a - b, topic: "angles" }; }
   }
-  const diff = document.getElementById("diff").value;
-  const xp = diff === "easy" ? 15 : diff === "medium" ? 25 : 40;
-  const c = document.getElementById("quizCanvas"), ctx = c.getContext("2d");
-  document.getElementById("qFeedback").style.display = "none";
-  document.getElementById("qAns").value = "";
-  ctx.clearRect(0, 0, 500, 200);
-  ctx.font = "bold 16px system-ui"; ctx.textAlign = "center";
-  ctx.fillStyle = S.dark || S.activeTheme === "cyber" ? "#fff" : "#0f172a";
+  document.getElementById("bossQ").innerText = bossCur.q;
+  document.getElementById("bossAns").value = "";
+}
 
-  if (topic === "geom") {
-    if (diff === "easy") {
-      const l = rnd(4, 14), w = rnd(3, 10);
-      curQ = { q: "Find the area of this rectangle (" + l + " × " + w + "):", a: l * w, xp, ex: l + " × " + w + " = " + (l * w) };
-      ctx.fillStyle = "rgba(16,185,129,0.25)"; ctx.fillRect(160, 40, 180, 100);
-      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3; ctx.strokeRect(160, 40, 180, 100);
-      ctx.fillStyle = S.dark ? "#fff" : "#000"; ctx.fillText("L = " + l + " , W = " + w, 250, 168);
-    } else if (diff === "medium") {
-      const b = rnd(4, 14), h = rnd(4, 12);
-      curQ = { q: "Find the area of this triangle (base " + b + ", height " + h + "):", a: (b * h) / 2, xp, ex: "(" + b + " × " + h + ") ÷ 2 = " + ((b * h) / 2) };
-      ctx.beginPath(); ctx.moveTo(250, 30); ctx.lineTo(150, 155); ctx.lineTo(350, 155); ctx.closePath();
-      ctx.fillStyle = "rgba(245,158,11,0.25)"; ctx.fill(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3; ctx.stroke();
-      ctx.fillStyle = S.dark ? "#fff" : "#000"; ctx.fillText("Base = " + b + " , Height = " + h, 250, 182);
-    } else {
-      const s = rnd(2, 7);
-      curQ = { q: "Find the VOLUME of a 3D cube with side length " + s + ":", a: s ** 3, xp, ex: s + "³ = " + (s ** 3) };
-      ctx.strokeStyle = "#8b5cf6"; ctx.lineWidth = 3; ctx.strokeRect(195, 55, 90, 90); ctx.strokeRect(220, 30, 90, 90);
-      ctx.fillText("Cube Side = " + s, 250, 175);
+function startBoss() {
+  clearInterval(bossTimer);
+  bossLeft = 60; bossRun = 0; bossCombo = 1;
+  document.getElementById("bossStartBox").style.display = "none";
+  document.getElementById("bossPlayBox").style.display = "block";
+  document.getElementById("bossScore").innerText = 0;
+  document.getElementById("bossCombo").innerText = "1×";
+  document.getElementById("bossTime").innerText = 60;
+  makeBossQ();
+  document.getElementById("bossAns").focus();
+  bossTimer = setInterval(() => {
+    bossLeft--;
+    document.getElementById("bossTime").innerText = bossLeft;
+    if (bossLeft <= 0) {
+      clearInterval(bossTimer);
+      document.getElementById("bossStartBox").style.display = "block";
+      document.getElementById("bossPlayBox").style.display = "none";
+      if (bossRun > S.best) { S.best = bossRun; save(); }
+      toast("⏱️ Time's up! Final Score: " + bossRun);
     }
-  } else if (topic === "angles") {
-    const a = rnd(30, 85), b = rnd(30, 80), cAng = 180 - a - b;
-    curQ = { q: "A triangle has angles " + a + "° and " + b + "°. Find the missing 3rd angle (°):", a: cAng, xp, ex: "180° - (" + a + "° + " + b + "°) = " + cAng + "°" };
-    ctx.fillText("🔺 Triangle Angles: " + a + "° + " + b + "° + ? = 180°", 250, 105);
-  } else if (topic === "algebra") {
-    const a = diff === "easy" ? 2 : rnd(3, 7), x = rnd(2, 12), b = rnd(1, 15), cVal = a * x + b;
-    curQ = { q: "Solve for x:   " + a + "x + " + b + " = " + cVal, a: x, xp, ex: "(" + cVal + " - " + b + ") ÷ " + a + " = " + x };
-    ctx.fillText("Equation: " + a + "x + " + b + " = " + cVal, 250, 105);
-  } else {
-    const pairs = [[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[3,5,60],[4,5,80],[1,10,10],[7,10,70]];
-    const p = pairs[rnd(0, pairs.length - 1)];
-    curQ = { q: "Convert the fraction " + p[0] + "/" + p[1] + " into a percentage (%):", a: p[2], xp, ex: "(" + p[0] + " ÷ " + p[1] + ") × 100 = " + p[2] + "%" };
-    ctx.fillText("Fraction: " + p[0] + " / " + p[1] + "  =  ? %", 250, 105);
-  }
-  document.getElementById("qText").innerText = curQ.q;
+  }, 1000);
 }
 
-function checkQ() {
-  const val = parseFloat(document.getElementById("qAns").value), fb = document.getElementById("qFeedback");
-  if (isNaN(val)) return;
-  fb.style.display = "block";
-  if (Math.abs(val - curQ.a) <= 0.1) {
-    playChime();
-    S.score++; S.streak++; S.daily++;
-    let bonus = "";
-    if (S.daily === 5) { addXP(50); bonus = " 🏅 Daily Goal Complete (+50 Bonus XP)!"; }
-    addXP(curQ.xp);
-    fb.innerHTML = "🎉 <strong>Correct!</strong> +" + curQ.xp + " XP" + bonus + "<br><small>Solution: " + curQ.ex + "</small>";
-    setTimeout(newQ, 1500);
+function submitBoss() {
+  const v = parseFloat(document.getElementById("bossAns").value);
+  if (isNaN(v)) return;
+  if (Math.abs(v - bossCur.a) <= 0.1) {
+    chime();
+    bossRun++; S.streak++; S.daily++;
+    if (S.daily === 5) addXP(50);
+    addXP(10 * bossCombo, bossCur.topic);
+    bossCombo = Math.min(5, bossCombo + 1);
+    document.getElementById("bossScore").innerText = bossRun;
+    document.getElementById("bossCombo").innerText = bossCombo + "×";
+    makeBossQ();
   } else {
-    S.streak = 0; save();
-    fb.innerHTML = "❌ <strong>Not quite!</strong> Answer: <strong>" + curQ.a + "</strong><br><small>How to solve: " + curQ.ex + "</small>";
+    bossCombo = 1; S.streak = 0; save();
+    document.getElementById("bossCombo").innerText = "1×";
+    toast("❌ Answer was " + bossCur.a);
+    makeBossQ();
   }
 }
 
 function drawAll() {
-  drawShape(); drawAngle(); solveTriAngle(); drawGraph(); solveEq(); drawFrac();
+  drawShape(); drawAngle(); solveTriAngle(); drawGraph(); solveEq(); drawFrac(); updatePuzzle();
 }
 
 syncUI();
-setShape("triangle", document.querySelector(".s-btn"));
+newPuzzle();
+setShape("triangle", document.querySelector("#tab-geom .s-btn"));
 drawAll();
-newQ();
 </script>
 </body>
 </html>
